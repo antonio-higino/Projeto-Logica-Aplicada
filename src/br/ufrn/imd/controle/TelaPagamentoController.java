@@ -49,10 +49,7 @@ public class TelaPagamentoController {
     			
     			textAreaExibicaoDaComanda.setText(output);
     			
-    			double valorPago = banco.getBancoComandas().getComandaEspecifica(idDaComanda).getValorTotal(); 
-    			
-    			banco.adicionarSaldo(valorPago);
-    			banco.getBancoComandas().getComandaEspecifica(idDaComanda).setFoiPaga(true);
+    			banco.getBancoComandas().getComandaEspecifica(idDaComanda).pagar(banco);
     			
     			abrirTelaSucessoPagamento();
     			pagamentoStage.close();

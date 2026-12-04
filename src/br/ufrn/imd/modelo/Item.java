@@ -1,32 +1,43 @@
 package br.ufrn.imd.modelo;
 
+/**
+ * Item do cardápio. Imutável: id, nome e preço são definidos no construtor.
+ */
+//@ pure
 public abstract class Item {
-	
-	private int id;
-	private String nome;
-	private double preco;
-	
+
+	//@ spec_public
+	private final int id;
+	//@ spec_public
+	private final String nome;
+	//@ spec_public
+	private final double preco;
+
+	//@ public invariant id >= 1;
+	//@ public invariant !nome.isEmpty();
+	//@ public invariant preco >= 0;
+
+	//@ public normal_behavior
+	//@   requires id >= 1;
+	//@   requires !nome.isEmpty();
+	//@   requires preco >= 0;
+	//@   ensures this.id == id && this.nome == nome && this.preco == preco;
+	public Item(int id, String nome, double preco) {
+		this.id = id;
+		this.nome = nome;
+		this.preco = preco;
+	}
+
 	public int getId() {
 		return id;
 	}
-	
-	public void setId(int id) {
-		this.id = id;
-	}
-	
+
 	public String getNome() {
 		return nome;
 	}
-	
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-	
+
+	//@ ensures \result >= 0;
 	public double getPreco() {
 		return preco;
-	}
-	
-	public void setPreco(double preco) {
-		this.preco = preco;
 	}
 }

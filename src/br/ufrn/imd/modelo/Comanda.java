@@ -2,80 +2,127 @@ package br.ufrn.imd.modelo;
 
 import java.util.ArrayList;
 
+import br.ufrn.imd.dao.Banco;
+
 public class Comanda implements CalculoValorTotal {
-	
-	private int id;
-	private ArrayList<Pedido> pedidos;
-	private String nomeDoCliente;
-	private double valorTotal = 0;
+
+	//@ spec_public
+	private final int id;
+	//@ spec_public
+	private final String nomeDoCliente;
+	//@ spec_public
+	private final ArrayList<Pedido> pedidos;
+	//@ spec_public
 	private boolean foiPaga = false;
-	
-	public Comanda() {
-		pedidos = new ArrayList<Pedido>();
+
+	//@ public invariant id >= 1;
+	//@ public invariant !nomeDoCliente.isEmpty();
+	//@ public initially !foiPaga;
+	// Uma comanda paga continua paga (restrição de história).
+	//@ public constraint \old(foiPaga) ==> foiPaga;
+
+	//@ public normal_behavior
+	//@   requires id >= 1;
+	//@   requires !nomeDoCliente.isEmpty();
+	//@   assigns \nothing;
+	//@   ensures this.id == id && this.nomeDoCliente == nomeDoCliente;
+	//@   ensures pedidos.size() == 0 && !foiPaga;
+	public Comanda(int id, String nomeDoCliente) {
+		this.id = id;
+		this.nomeDoCliente = nomeDoCliente;
+		this.pedidos = new ArrayList<Pedido>();
 	}
 
 	public int getId() {
 		return id;
 	}
 
-	public void setId(int id) {
-		this.id = id;
-	}
-
 	public String getNomeDoCliente() {
 		return nomeDoCliente;
 	}
 
-	public void setNomeDoCliente(String nomeDoCliente) {
-		this.nomeDoCliente = nomeDoCliente;
-	}
-
+	/**
+	 * Devolve uma cópia da lista de pedidos: alterar a cópia não altera a comanda.
+	 */
+	//@ assigns \nothing;
+	//@ ensures \fresh(\result);
+	//@ ensures \result.size() == pedidos.size();
 	public ArrayList<Pedido> getPedidos() {
-		return pedidos;
+		return new ArrayList<Pedido>(pedidos);
 	}
 
-	public double getValorTotal() {
-		calcularValorTotal();
-		return valorTotal;
+	//@ ensures \result == calcularValorTotal();
+	//@ ensures \result >= 0;
+	public /*@ pure @*/ double getValorTotal() {
+		return calcularValorTotal();
 	}
 
-	public void setValorTotal(double valorTotal) {
-		this.valorTotal = valorTotal;
-	}
-	
-	public boolean isFoiPaga() {
+	public /*@ pure @*/ boolean isFoiPaga() {
 		return foiPaga;
 	}
 
-	public void setFoiPaga(boolean foiPaga) {
-		this.foiPaga = foiPaga;
-	}
-	
+	/**
+	 * Só é possível adicionar pedidos a uma comanda que ainda não foi paga.
+	 */
+	//@ public normal_behavior
+	//@   requires !foiPaga;
+	//@   assigns pedidos.objectState;
+	//@   ensures pedidos.size() == \old(pedidos.size()) + 1;
+	//@   ensures !foiPaga;
+	//@ also
+	//@ public exceptional_behavior
+	//@   requires foiPaga;
+	//@   assigns \nothing;
+	//@   signals_only IllegalStateException;
 	public void adicionarPedido(Pedido pedido) {
+		if(foiPaga) {
+			throw new IllegalStateException("A comanda " + id + " já foi paga");
+		}
 		pedidos.add(pedido);
 	}
-	
+
+	/**
+	 * Paga a comanda: credita o total no caixa e marca a comanda como paga.
+	 */
+	//@ public normal_behavior
+	//@   requires !foiPaga;
+	//@   assigns foiPaga, banco.saldoDoCaixa;
+	//@   ensures foiPaga;
+	//@   ensures banco.getSaldoDoCaixa() == \old(banco.getSaldoDoCaixa()) + \old(calcularValorTotal());
+	//@ also
+	//@ public exceptional_behavior
+	//@   requires foiPaga;
+	//@   assigns \nothing;
+	//@   signals_only IllegalStateException;
+	public void pagar(Banco banco) {
+		if(foiPaga) {
+			throw new IllegalStateException("A comanda " + id + " já foi paga");
+		}
+		banco.adicionarSaldo(calcularValorTotal());
+		foiPaga = true;
+	}
+
 	public String listarPedidos() {
 		String output = "";
-		
 		output += "Comanda número " + getId() + ":" + "\n";
 		output += "Pedidos desta comanda: " + "\n";
-		
 		for(Pedido pedido : pedidos) {
 			output += pedido.listarItens();
 		}
-
 		output += "Valor Total da comanda: R$ " + getValorTotal() + "\n";
-		
 		return output;
 	}
-	
+
 	@Override
-	public void calcularValorTotal() {
+	public double calcularValorTotal() {
 		double soma = 0;
-		for(Pedido pedido : pedidos) {
-			soma += pedido.getValorTotal();
+		//@ maintaining 0 <= i <= pedidos.size();
+		//@ maintaining soma >= 0;
+		//@ loop_writes i, soma;
+		//@ decreases pedidos.size() - i;
+		for(int i = 0; i < pedidos.size(); i++) {
+			soma += pedidos.get(i).getValorTotal();
 		}
-		setValorTotal(soma);
+		return soma;
 	}
 }

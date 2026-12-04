@@ -101,12 +101,10 @@ public class TelaCardapioController {
     		if(banco.getBancoComandas().buscarComanda(idDaComanda) && !banco.getBancoComandas().getComandaEspecifica(idDaComanda).isFoiPaga()) {
     			
     			if(!checarPedidoVazio()) {
-	        		Pedido pedido = new Pedido();
-	        		int idDoPedido = banco.getFilaDaCozinha().getContadorParaId();
+	        		int idDoPedido = banco.getFilaDaCozinha().gerarProximoId();
 	        		String nome = banco.getBancoComandas().getComandaEspecifica(idDaComanda).getNomeDoCliente();
 	        		
-	        		pedido.setId(idDoPedido);
-	        		pedido.setNomeDoCliente(nome);
+	        		Pedido pedido = new Pedido(idDoPedido, nome, banco.getCardapio());
 	        		
 	        		if(checkBoxFrango.isSelected()) {
 	        			int quantidade = Integer.parseInt(textFieldQntFrango.getText());
@@ -183,7 +181,7 @@ public class TelaCardapioController {
     }
     
     public void preencherTextAreas() {
-    	Cardapio cardapio = new Cardapio();
+    	Cardapio cardapio = Banco.getInstance().getCardapio();
     	
     	textAreaPratos.setText(cardapio.listarPratos());
     	textAreaBebidas.setText(cardapio.listarBebidas());

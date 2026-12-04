@@ -75,13 +75,9 @@ public class TelaIdentificacaoClienteController {
     	if(!input.equals("")) {
 			Banco banco = Banco.getInstance();
 			
-			int id = banco.getBancoComandas().getContadorParaId();
+			int id = banco.getBancoComandas().gerarProximoId();
 			
-			Comanda comanda = new Comanda();
-			
-			comanda.setId(id);
-			
-			comanda.setNomeDoCliente(input);
+			Comanda comanda = new Comanda(id, input);
 			
 			banco.getBancoComandas().cadastrarComanda(comanda);
 			

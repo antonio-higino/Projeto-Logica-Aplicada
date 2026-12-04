@@ -65,11 +65,9 @@ public class TelaIdentificacaoFuncionarioController {
     		
 	    	if(!input.equals("")) {
 				
-				int id = banco.getBancoFuncionarios().getContadorParaId();
+				int id = banco.getBancoFuncionarios().gerarProximoId();
 				
-				Funcionario employee = new Funcionario();
-				employee.setId(id);
-				employee.setNome(input);
+				Funcionario employee = new Funcionario(id, input);
 				banco.getBancoFuncionarios().cadastrarFuncionario(employee);
 				
 				textFieldResultados.setText("Funcionario Cadastrado!");
