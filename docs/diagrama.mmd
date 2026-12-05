@@ -1,0 +1,107 @@
+classDiagram
+direction LR
+class Item {
+  <<abstract>>
+  -int id
+  -String nome
+  -long precoEmCentavos
+  +getId() int
+  +getNome() String
+  +getPrecoEmCentavos() long
+  +getPreco() double
+}
+class Prato {
+  -int quantidadeDePessoasServida
+  -String descricao
+  -boolean contemGluten
+}
+class Bebida {
+  -int quantidadeDeMl
+  -boolean diet
+  -boolean light
+}
+class Funcionario {
+  -int id
+  -String nome
+}
+class CalculoValorTotal {
+  <<interface>>
+  +getTotalEmCentavos() long
+  +calcularValorTotal() double
+}
+class Pedido {
+  -int id
+  -String nomeDoCliente
+  -Cardapio cardapio
+  -Item[] itens
+  -long totalCentavos
+  -boolean encerrado
+  +adicionarItem(int id) void
+  +encerrar() void
+  +getItens() ArrayList~Item~
+  +getTotalEmCentavos() long
+}
+class Comanda {
+  -int id
+  -String nomeDoCliente
+  -Pedido[] pedidos
+  -long totalCentavos
+  -boolean foiPaga
+  +adicionarPedido(Pedido pedido) void
+  +pagar(Banco banco) void
+  +getPedidos() ArrayList~Pedido~
+  +getTotalEmCentavos() long
+}
+class Banco {
+  <<singleton>>
+  -long saldoEmCentavos
+  -String senhaDoSistema
+  -Banco banco$
+  +getInstance() Banco$
+  +adicionarSaldo(long pagamento) void
+  +getSaldoEmCentavos() long
+}
+class Cardapio {
+  -Item[] menu
+  +existeItem(int id) boolean
+  +getItemEspecifico(int id) Item
+}
+class ComandaDAO {
+  -Comanda[] comandas
+  -int contadorParaId
+  +cadastrarComanda(Comanda comanda) void
+  +gerarProximoId() int
+  +buscarComanda(int id) boolean
+  +getComandaEspecifica(int id) Comanda
+}
+class FuncionarioDAO {
+  -Funcionario[] funcionarios
+  -int contadorParaId
+  +cadastrarFuncionario(Funcionario funcionario) void
+  +gerarProximoId() int
+  +buscarFuncionario(String nome) boolean
+}
+class FilaDaCozinha {
+  -Pedido[] fila
+  -int contadorParaId
+  +adicionarPedidoNaFila(Pedido pedido) void
+  +retirarPedido() Pedido
+  +estaVazia() boolean
+  +gerarProximoId() int
+}
+Item <|-- Prato
+Item <|-- Bebida
+CalculoValorTotal <|.. Pedido
+CalculoValorTotal <|.. Comanda
+Banco "1" *-- "1" Cardapio
+Banco "1" *-- "1" ComandaDAO
+Banco "1" *-- "1" FuncionarioDAO
+Banco "1" *-- "1" FilaDaCozinha
+Cardapio "1" o-- "8" Item
+Pedido "0..*" --> "1" Cardapio
+Pedido "1" o-- "0..*" Item : unidades
+Comanda "1" o-- "0..*" Pedido : encerra
+ComandaDAO "1" o-- "0..*" Comanda
+FuncionarioDAO "1" o-- "0..*" Funcionario
+FilaDaCozinha "1" o-- "0..*" Pedido : FIFO
+Comanda ..> Banco : credita pagamento

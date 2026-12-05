@@ -1,78 +1,88 @@
 package br.ufrn.imd.dao;
 
-import java.util.ArrayList;
-
 import br.ufrn.imd.modelo.Pedido;
 
-public class FilaDaCozinha {
+/** Fila FIFO em memÃ³ria. Remover o primeiro preserva a ordem dos demais. */
+public final class FilaDaCozinha {
+    private /*@ spec_public nullable @*/ Pedido /*@ non_null @*/ [] fila;
+    private /*@ spec_public @*/ int contadorParaId = 0;
+    //@ public invariant contadorParaId >= 0;
+    //@ public invariant (\forall int i; 0 <= i < fila.length; fila[i] != null && 0 < fila[i].id <= contadorParaId);
 
-	//@ spec_public
-	private final ArrayList<Pedido> fila;
-	//@ spec_public
-	private int contadorParaId = 0;
+    //@ public normal_behavior
+    //@ assigns \nothing;
+    //@ ensures fila.length == 0 && contadorParaId == 0;
+    public FilaDaCozinha() { fila = new Pedido[0]; }
 
-	//@ public invariant contadorParaId >= 0;
+    //@ public normal_behavior
+    //@ requires fila.length < Integer.MAX_VALUE;
+    //@ assigns fila, contadorParaId;
+    //@ ensures fila.length == \old(fila.length) + 1 && fila[fila.length - 1] == pedido;
+    //@ ensures (\forall int i; 0 <= i < \old(fila.length); fila[i] == \old(fila[i]));
+    //@ ensures contadorParaId == (\old(contadorParaId) < pedido.id ? pedido.id : \old(contadorParaId));
+    //@ also public exceptional_behavior
+    //@ requires fila.length == Integer.MAX_VALUE;
+    //@ assigns \nothing;
+    //@ signals_only IllegalStateException;
+    public void adicionarPedidoNaFila(Pedido pedido) {
+        if (pedido == null) throw new IllegalArgumentException("Pedido obrigatÃ³rio");
+        if (fila.length == Integer.MAX_VALUE) throw new IllegalStateException("Capacidade excedida");
+        /*@ nullable @*/ Pedido[] nova = new Pedido[fila.length + 1];
+        //@ maintaining 0 <= i <= fila.length;
+        //@ maintaining (\forall int k; 0 <= k < i; nova[k] == fila[k]);
+        //+ESC@ loop_writes i, nova[*];
+        //@ decreases fila.length - i;
+        for (int i = 0; i < fila.length; i++) nova[i] = fila[i];
+        nova[fila.length] = pedido;
+        fila = nova;
+        if (contadorParaId < pedido.getId()) contadorParaId = pedido.getId();
+    }
 
-	public FilaDaCozinha() {
-		fila = new ArrayList<Pedido>();
-	}
+    //@ public normal_behavior
+    //@ ensures \result <==> fila.length == 0;
+    public /*@ spec_pure helper @*/ boolean estaVazia() { return fila.length == 0; }
 
-	//@ public normal_behavior
-	//@   assigns fila.objectState;
-	//@   ensures fila.size() == \old(fila.size()) + 1;
-	//@   ensures fila.get(fila.size() - 1) == pedido;
-	public void adicionarPedidoNaFila(Pedido pedido) {
-		fila.add(pedido);
-	}
+    //@ public normal_behavior
+    //@ requires fila.length > 0;
+    //@ assigns fila;
+    //@ ensures \result == \old(fila[0]);
+    //@ ensures fila.length == \old(fila.length) - 1;
+    //@ ensures (\forall int i; 0 <= i < fila.length; fila[i] == \old(fila[i + 1]));
+    //@ also public exceptional_behavior
+    //@ requires fila.length == 0;
+    //@ assigns \nothing;
+    //@ signals_only IllegalStateException;
+    public Pedido retirarPedido() {
+        if (fila.length == 0) throw new IllegalStateException("Fila vazia");
+        Pedido primeiro = fila[0];
+        /*@ nullable @*/ Pedido[] nova = new Pedido[fila.length - 1];
+        //@ maintaining 0 <= i <= nova.length;
+        //@ maintaining (\forall int k; 0 <= k < i; nova[k] == fila[k + 1]);
+        //+ESC@ loop_writes i, nova[*];
+        //@ decreases nova.length - i;
+        for (int i = 0; i < nova.length; i++) nova[i] = fila[i + 1];
+        fila = nova;
+        return primeiro;
+    }
 
-	//@ ensures \result <==> fila.size() == 0;
-	public /*@ pure @*/ boolean estaVazia() {
-		return fila.size() == 0;
-	}
+    //@ public normal_behavior
+    //@ requires contadorParaId < Integer.MAX_VALUE;
+    //@ assigns contadorParaId;
+    //@ ensures contadorParaId == \old(contadorParaId) + 1 && \result == contadorParaId;
+    //@ also public exceptional_behavior
+    //@ requires contadorParaId == Integer.MAX_VALUE;
+    //@ assigns \nothing;
+    //@ signals_only IllegalStateException;
+    public int gerarProximoId() {
+        if (contadorParaId == Integer.MAX_VALUE) throw new IllegalStateException("Ids esgotados");
+        return ++contadorParaId;
+    }
 
-	/**
-	 * Retira o pedido mais antigo da fila (FIFO).
-	 * Lança IllegalStateException se a fila está vazia.
-	 * Obs.: ainda não é usado pela interface gráfica.
-	 */
-	//@ public normal_behavior
-	//@   requires !estaVazia();
-	//@   assigns fila.objectState;
-	//@   ensures \result == \old(fila.get(0));
-	//@   ensures fila.size() == \old(fila.size()) - 1;
-	//@ also
-	//@ public exceptional_behavior
-	//@   requires estaVazia();
-	//@   assigns \nothing;
-	//@   signals_only IllegalStateException;
-	public Pedido retirarPedido() {
-		if(estaVazia()) {
-			throw new IllegalStateException("A fila da cozinha está vazia");
-		}
-		return fila.remove(0);
-	}
-
-	/**
-	 * Gera o próximo id de pedido (antes: getContadorParaId, que parecia um getter mas alterava o estado).
-	 */
-	//@ public normal_behavior
-	//@   requires contadorParaId < Integer.MAX_VALUE;
-	//@   assigns contadorParaId;
-	//@   ensures contadorParaId == \old(contadorParaId) + 1;
-	//@   ensures \result == contadorParaId;
-	public int gerarProximoId() {
-		contadorParaId++;
-		return contadorParaId;
-	}
-
-	public String listarPedidos() {
-		String output = "";
-		output += "--Historico da Cozinha--";
-		output += "\n";
-		for (Pedido pedido : fila) {
-			output += pedido.listarItens();
-		}
-		output += "\n";
-		return output;
-	}
+    //@ public normal_behavior
+    //@ assigns \nothing;
+    public String listarPedidos() {
+        String output = "--Historico da Cozinha--\n";
+        for (/*@ nullable @*/ Pedido pedido : fila) output += pedido.listarItens();
+        return output + "\n";
+    }
 }

@@ -1,0 +1,296 @@
+Proving methods in br.ufrn.imd.dao.Banco
+Starting proof of br.ufrn.imd.dao.Banco.Banco() with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.dao.Banco.Banco() with prover z3-5.1.0 - no warnings [0,35 secs]
+Starting proof of br.ufrn.imd.dao.Banco.adicionarSaldo(long) with prover z3-5.1.0
+Method assertions are validated [0,23 secs]
+Completed proof of br.ufrn.imd.dao.Banco.adicionarSaldo(long) with prover z3-5.1.0 - no warnings [0,28 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getBancoComandas() with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getBancoComandas() with prover z3-5.1.0 - no warnings [0,18 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getBancoFuncionarios() with prover z3-5.1.0
+Method assertions are validated [0,15 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getBancoFuncionarios() with prover z3-5.1.0 - no warnings [0,17 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getCardapio() with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getCardapio() with prover z3-5.1.0 - no warnings [0,17 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getFilaDaCozinha() with prover z3-5.1.0
+Method assertions are validated [0,14 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getFilaDaCozinha() with prover z3-5.1.0 - no warnings [0,16 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getInstance() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getInstance() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSaldoDoCaixa() with prover z3-5.1.0
+Method assertions are validated [2,24 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSaldoDoCaixa() with prover z3-5.1.0 - no warnings [2,26 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSaldoEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSaldoEmCentavos() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSenhaDoSistema() with prover z3-5.1.0
+Method assertions are validated [0,15 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSenhaDoSistema() with prover z3-5.1.0 - no warnings [0,16 secs]
+Completed proving methods in br.ufrn.imd.dao.Banco [3,98 secs]
+Proving methods in br.ufrn.imd.dao.ComandaDAO
+Starting proof of br.ufrn.imd.dao.ComandaDAO.ComandaDAO() with prover z3-5.1.0
+Method assertions are validated [0,08 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.ComandaDAO() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.buscarComanda(int) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.buscarComanda(int) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.cadastrarComanda(br.ufrn.imd.modelo.Comanda) with prover z3-5.1.0
+Method assertions are validated [0,29 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.cadastrarComanda(br.ufrn.imd.modelo.Comanda) with prover z3-5.1.0 - no warnings [0,33 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.gerarProximoId() with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.gerarProximoId() with prover z3-5.1.0 - no warnings [0,14 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica(int) with prover z3-5.1.0
+Method assertions are validated [0,14 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica(int) with prover z3-5.1.0 - no warnings [0,16 secs]
+Completed proving methods in br.ufrn.imd.dao.ComandaDAO [0,83 secs]
+Proving methods in br.ufrn.imd.dao.FuncionarioDAO
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO() with prover z3-5.1.0
+Method assertions are validated [0,08 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario(String) with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario(String) with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.buscarId(int) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.buscarId(int) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario(br.ufrn.imd.modelo.Funcionario) with prover z3-5.1.0
+Method assertions are validated [0,26 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario(br.ufrn.imd.modelo.Funcionario) with prover z3-5.1.0 - no warnings [0,31 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId() with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId() with prover z3-5.1.0 - no warnings [0,14 secs]
+Completed proving methods in br.ufrn.imd.dao.FuncionarioDAO [0,76 secs]
+Proving methods in br.ufrn.imd.dao.Cardapio
+Starting proof of br.ufrn.imd.dao.Cardapio.Cardapio() with prover z3-5.1.0
+Method assertions are validated [1,31 secs]
+Completed proof of br.ufrn.imd.dao.Cardapio.Cardapio() with prover z3-5.1.0 - no warnings [1,38 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.existeItem(int) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.dao.Cardapio.existeItem(int) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.getItemEspecifico(int) with prover z3-5.1.0
+Method assertions are validated [0,14 secs]
+Completed proof of br.ufrn.imd.dao.Cardapio.getItemEspecifico(int) with prover z3-5.1.0 - no warnings [0,16 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.listarBebidas() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\dao\Cardapio.java:63: verify: Validity is unknown - time or memory limit reached: the time limit for the method's proof (--timeout-method) was reached
+    public String listarBebidas() {
+                  ^
+Completed proof of br.ufrn.imd.dao.Cardapio.listarBebidas() with prover z3-5.1.0 - TIMEOUT [30,16 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.listarPratos() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\dao\Cardapio.java:76: verify: Validity is unknown - time or memory limit reached: the time limit for the method's proof (--timeout-method) was reached
+    public String listarPratos() {
+                  ^
+Completed proof of br.ufrn.imd.dao.Cardapio.listarPratos() with prover z3-5.1.0 - TIMEOUT [30,15 secs]
+Completed proving methods in br.ufrn.imd.dao.Cardapio [61,96 secs]
+Proving methods in br.ufrn.imd.dao.FilaDaCozinha
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha() with prover z3-5.1.0
+Method assertions are validated [0,08 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0
+Method assertions are validated [0,21 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0 - no warnings [0,24 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.estaVazia() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.estaVazia() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId() with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.listarPedidos() with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.listarPedidos() with prover z3-5.1.0 - no warnings [0,14 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.retirarPedido() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\dao\FilaDaCozinha.java:65: verify: The prover cannot establish an assertion (InvariantExit: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:17:) in method retirarPedido: br.ufrn.imd.dao.FilaDaCozinha.retirarPedido() (for result type)
+        return primeiro;
+        ^
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:17: verify: Associated declaration: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\dao\FilaDaCozinha.java:65:
+    //@ public invariant id > 0 && nomeDoCliente.length() > 0;
+               ^
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.retirarPedido() with prover z3-5.1.0 - with warnings [19,46 secs]
+Completed proving methods in br.ufrn.imd.dao.FilaDaCozinha [20,14 secs]
+Proving methods in br.ufrn.imd.modelo.Pedido
+Starting proof of br.ufrn.imd.modelo.Pedido.Pedido(int,String,br.ufrn.imd.dao.Cardapio) with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.Pedido(int,String,br.ufrn.imd.dao.Cardapio) with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.adicionarItem(int) with prover z3-5.1.0
+Method assertions are validated [0,63 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.adicionarItem(int) with prover z3-5.1.0 - no warnings [0,66 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.calcularValorTotal() with prover z3-5.1.0
+Method assertions are validated [3,83 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.calcularValorTotal() with prover z3-5.1.0 - no warnings [3,86 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.encerrar() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.encerrar() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getId() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getId() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getItens() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:77: verify: The prover cannot establish an assertion (InvariantEntrance: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Item.java:11:) in method getItens: (Caller: br.ufrn.imd.modelo.Pedido.getItens(), Callee: java.util.ArrayList.add(E))
+        for (int i = 0; i < itens.length; i++) copia.add(itens[i]);
+                                                         ^
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Item.java:11: verify: Associated declaration: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:77:
+    //@ public invariant nome.length() > 0;
+               ^
+Completed proof of br.ufrn.imd.modelo.Pedido.getItens() with prover z3-5.1.0 - with warnings [26,29 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getNomeDoCliente() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getNomeDoCliente() with prover z3-5.1.0 - no warnings [0,12 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getTotalEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getTotalEmCentavos() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getValorTotal() with prover z3-5.1.0
+Method assertions are validated [2,32 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getValorTotal() with prover z3-5.1.0 - no warnings [2,35 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.isEncerrado() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.isEncerrado() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.listarItens() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:120: verify: The prover cannot establish an assertion (ExceptionalPostcondition: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:117:) in method listarItens
+        String output = "--Pedido n�mero " + id + "--\nCliente: " + nomeDoCliente + "\n  Itens:\n";
+                                           ^
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:117: verify: Associated declaration: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:120:
+    //@ public normal_behavior
+               ^
+Completed proof of br.ufrn.imd.modelo.Pedido.listarItens() with prover z3-5.1.0 - with warnings [21,68 secs]
+Completed proving methods in br.ufrn.imd.modelo.Pedido [55,66 secs]
+Proving methods in br.ufrn.imd.modelo.CalculoValorTotal
+Skipping proof of br.ufrn.imd.modelo.CalculoValorTotal.calcularValorTotal() (because the method has no body)
+Skipping proof of br.ufrn.imd.modelo.CalculoValorTotal.getTotalEmCentavos() (because the method has no body)
+Completed proving methods in br.ufrn.imd.modelo.CalculoValorTotal [0,00 secs]
+Proving methods in br.ufrn.imd.modelo.Item
+Starting proof of br.ufrn.imd.modelo.Item.Item(int,String,long) with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Item.Item(int,String,long) with prover z3-5.1.0 - no warnings [0,12 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getId() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getId() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getNome() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getNome() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getPreco() with prover z3-5.1.0
+Method assertions are validated [2,89 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getPreco() with prover z3-5.1.0 - no warnings [2,91 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getPrecoEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getPrecoEmCentavos() with prover z3-5.1.0 - no warnings [0,10 secs]
+Completed proving methods in br.ufrn.imd.modelo.Item [3,31 secs]
+Proving methods in br.ufrn.imd.modelo.Funcionario
+Starting proof of br.ufrn.imd.modelo.Funcionario.Funcionario(int,String) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.Funcionario(int,String) with prover z3-5.1.0 - no warnings [0,12 secs]
+Starting proof of br.ufrn.imd.modelo.Funcionario.getId() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.getId() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Funcionario.getNome() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.getNome() with prover z3-5.1.0 - no warnings [0,09 secs]
+Completed proving methods in br.ufrn.imd.modelo.Funcionario [0,31 secs]
+Proving methods in br.ufrn.imd.modelo.Comanda
+Starting proof of br.ufrn.imd.modelo.Comanda.Comanda(int,String) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.Comanda(int,String) with prover z3-5.1.0 - no warnings [0,12 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.adicionarPedido(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0
+Method assertions are validated [0,29 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.adicionarPedido(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0 - no warnings [0,33 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.calcularValorTotal() with prover z3-5.1.0
+Method assertions are validated [16,05 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.calcularValorTotal() with prover z3-5.1.0 - no warnings [16,07 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getId() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getId() with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getNomeDoCliente() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getNomeDoCliente() with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getPedidos() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:74: verify: The prover cannot establish an assertion (InvariantEntrance: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:17:) in method getPedidos: (Caller: br.ufrn.imd.modelo.Comanda.getPedidos(), Callee: java.util.ArrayList.add(E))
+        for (int i = 0; i < pedidos.length; i++) copia.add(pedidos[i]);
+                                                           ^
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Pedido.java:17: verify: Associated declaration: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:74:
+    //@ public invariant id > 0 && nomeDoCliente.length() > 0;
+               ^
+Completed proof of br.ufrn.imd.modelo.Comanda.getPedidos() with prover z3-5.1.0 - with warnings [24,94 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos() with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getTotalEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getTotalEmCentavos() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getValorTotal() with prover z3-5.1.0
+Method assertions are validated [2,74 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getValorTotal() with prover z3-5.1.0 - no warnings [2,75 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.isFoiPaga() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.isFoiPaga() with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.listarPedidos() with prover z3-5.1.0
+Method assertions are INVALID
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:131: verify: The prover cannot establish an assertion (ExceptionalPostcondition: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:128:) in method listarPedidos
+        String output = "Comanda n�mero " + id + ":\nPedidos desta comanda:\n";
+                                          ^
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:128: verify: Associated declaration: C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:131:
+    //@ public normal_behavior
+               ^
+C:\Users\Usuario\Documents\UFRN\BES\2026.2\L�gica Aplicada a Engenharia de Software\Projeto-Logica-Aplicada\src\br\ufrn\imd\modelo\Comanda.java:130: verify: Validity is unknown - time or memory limit reached: the time limit for the method's proof (--timeout-method) was reached
+    public String listarPedidos() {
+                  ^
+Completed proof of br.ufrn.imd.modelo.Comanda.listarPedidos() with prover z3-5.1.0 - with warnings [30,06 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.pagar(br.ufrn.imd.dao.Banco) with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.pagar(br.ufrn.imd.dao.Banco) with prover z3-5.1.0 - no warnings [0,18 secs]
+Completed proving methods in br.ufrn.imd.modelo.Comanda [74,92 secs]
+Proving methods in br.ufrn.imd.modelo.Bebida
+Starting proof of br.ufrn.imd.modelo.Bebida.Bebida(int,String,long,int,boolean,boolean) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.Bebida(int,String,long,int,boolean,boolean) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.booleanToString() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.booleanToString() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.isDiet() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.isDiet() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.isLight() with prover z3-5.1.0
+Method assertions are validated [0,08 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.isLight() with prover z3-5.1.0 - no warnings [0,08 secs]
+Completed proving methods in br.ufrn.imd.modelo.Bebida [0,46 secs]
+Proving methods in br.ufrn.imd.modelo.Prato
+Starting proof of br.ufrn.imd.modelo.Prato.Prato(int,String,long,int,String,boolean) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.Prato(int,String,long,int,String,boolean) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.booleanToString() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.booleanToString() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.getDescricao() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.getDescricao() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.isContemGluten() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.isContemGluten() with prover z3-5.1.0 - no warnings [0,09 secs]
+Completed proving methods in br.ufrn.imd.modelo.Prato [0,49 secs]
+Summary:
+  Valid:        66
+  Invalid:      5
+  Infeasible:   0
+  Timeout:      2
+  Error:        0
+  Skipped:      2
+ TOTAL METHODS: 75
+ Classes:       7 proved of 12
+ DURATION:        223,7 secs
+
+13 verification failures

@@ -1,0 +1,15 @@
+Comanda número 1:
+Pedidos desta comanda:
+--Pedido número 1--
+Cliente: Cliente da demonstração
+  Itens:
+   ->Frango Grelhado
+   ->Água Mineral Garrafa
+
+Valor Total da comanda: R$ 26.0
+
+Caixa: 2600 centavos
+Pedido encerrado: alteração bloqueada
+Primeiro pedido da cozinha: 1
+Fila vazia: true
+Comanda paga: true

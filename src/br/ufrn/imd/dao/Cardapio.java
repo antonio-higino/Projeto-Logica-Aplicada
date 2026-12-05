@@ -1,114 +1,87 @@
 package br.ufrn.imd.dao;
 
-import java.util.ArrayList;
-
 import br.ufrn.imd.modelo.Item;
-import br.ufrn.imd.modelo.Bebida;
 import br.ufrn.imd.modelo.Prato;
+import br.ufrn.imd.modelo.Bebida;
 
-public class Cardapio {
+/** Card√°pio fixo com quatro pratos e quatro bebidas. N√£o exp√µe seu array. */
+public final class Cardapio {
+    private final /*@ spec_public @*/ Item[] menu;
+    //@ public invariant menu.length == 8;
+    //@ public invariant (\forall int i; 0 <= i < menu.length; menu[i] != null && menu[i].id == i + 1);
+    //@ public invariant (\forall int i; 0 <= i < menu.length; menu[i].precoEmCentavos >= 0);
 
-	//@ spec_public
-	private final ArrayList<Item> menu;
+    //@ public normal_behavior
+    //@ assigns \nothing;
+    //@ ensures menu.length == 8;
+    public Cardapio() {
+        menu = new Item[] {
+            new Prato(1, "Frango Grelhado", 2250, 1, "Acompanha arroz branco e pur√™ de batata.", false),
+            new Prato(2, "Fil√© Mignon", 2700, 1, "Acompanha feij√£o preto e arroz branco.", false),
+            new Prato(3, "Salm√£o com Alcaparras", 5350, 2, "Acompanha arroz branco e batata doce.", false),
+            new Prato(4, "Hamburger da Casa", 1800, 1, "Acompanha batata frita e molho barbecue", true),
+            new Bebida(5, "√Ågua Mineral Garrafa", 350, 500, false, false),
+            new Bebida(6, "Suco de Laranja Copo", 550, 300, false, false),
+            new Bebida(7, "Coca-Cola Lata", 450, 350, false, false),
+            new Bebida(8, "Guaran√° Diet Lata", 500, 350, true, false)
+        };
+    }
 
-	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+    //@ public normal_behavior
+    //@ ensures \result <==> (\exists int i; 0 <= i < menu.length; menu[i].id == id);
+    public /*@ spec_pure @*/ boolean existeItem(int id) {
+        //@ maintaining 0 <= i <= menu.length;
+        //@ maintaining (\forall int k; 0 <= k < i; menu[k].id != id);
+        //+ESC@ loop_writes i;
+        //@ decreases menu.length - i;
+        for (int i = 0; i < menu.length; i++) {
+            if (menu[i].getId() == id) return true;
+        }
+        return false;
+    }
 
-	public Cardapio() {
-		menu = new ArrayList<Item>();
-		preencherCardapio();
-	}
+    //@ public normal_behavior
+    //@ requires existeItem(id);
+    //@ ensures \result.id == id && \result.precoEmCentavos >= 0;
+    //@ ensures (\exists int i; 0 <= i < menu.length; \result == menu[i]);
+    //@ also public exceptional_behavior
+    //@ requires !existeItem(id);
+    //@ signals_only IllegalArgumentException;
+    public /*@ spec_pure @*/ Item getItemEspecifico(int id) {
+        //@ maintaining 0 <= i <= menu.length;
+        //@ maintaining (\forall int k; 0 <= k < i; menu[k].id != id);
+        //+ESC@ loop_writes i;
+        //@ decreases menu.length - i;
+        for (int i = 0; i < menu.length; i++) {
+            if (menu[i].getId() == id) return menu[i];
+        }
+        throw new IllegalArgumentException("Item inexistente no card√°pio");
+    }
 
-	/**
-	 * Indica se existe um item com o id informado no card·pio.
-	 */
-	//@ ensures \result <==> (\exists int i; 0 <= i < menu.size(); menu.get(i).getId() == id);
-	public /*@ pure @*/ boolean existeItem(int id) {
-		//@ maintaining 0 <= i <= menu.size();
-		//@ maintaining (\forall int k; 0 <= k < i; menu.get(k).getId() != id);
-		//@ loop_writes i;
-		//@ decreases menu.size() - i;
-		for(int i = 0; i < menu.size(); i++) {
-			if(menu.get(i).getId() == id) {
-				return true;
-			}
-		}
-		return false;
-	}
+    //@ public normal_behavior
+    //@ assigns \nothing;
+    public String listarBebidas() {
+        String output = "";
+        for (Item item : menu) {
+            if (item instanceof Bebida bebida) {
+                output += "\n" + item.getNome() + " (" + bebida.getQuantidadeDeMl() + "ml)\n";
+                output += "Pre√ßo: R$ " + item.getPreco() + "\n" + bebida.booleanToString() + "\n";
+            }
+        }
+        return output;
+    }
 
-	/**
-	 * Devolve o item com o id informado.
-	 * LanÁa IllegalArgumentException se o id n„o existe no card·pio.
-	 */
-	//@ public normal_behavior
-	//@   requires existeItem(id);
-	//@   assigns \nothing;
-	//@   ensures \result.getId() == id;
-	//@ also
-	//@ public exceptional_behavior
-	//@   requires !existeItem(id);
-	//@   assigns \nothing;
-	//@   signals_only IllegalArgumentException;
-	public Item getItemEspecifico(int id) {
-		//@ maintaining 0 <= i <= menu.size();
-		//@ maintaining (\forall int k; 0 <= k < i; menu.get(k).getId() != id);
-		//@ loop_writes i;
-		//@ decreases menu.size() - i;
-		for(int i = 0; i < menu.size(); i++) {
-			if(menu.get(i).getId() == id) {
-				return menu.get(i);
-			}
-		}
-		throw new IllegalArgumentException("N„o existe item com id " + id + " no card·pio");
-	}
-
-	public String listarBebidas() {
-		String output = "";
-		for (Item item : menu) {
-			if(item instanceof Bebida) {
-				output += "\n";
-				output += item.getNome() + " (" + ((Bebida)item).getQuantidadeDeMl() + "ml)" + "\n";
-				output += "PreÁo: R$ " + item.getPreco() + "\n";
-				output += ((Bebida)item).booleanToString();
-				output += "\n";
-			}
-		}
-		return output;
-	}
-
-	public String listarPratos() {
-		String output = "";
-		for (Item item : menu) {
-			if(item instanceof Prato) {
-				output += "\n";
-				output += item.getNome() + " - " + ((Prato)item).getDescricao() + "\n";
-				output += "PreÁo: R$ " + item.getPreco() + " - Serve " + ((Prato)item).getQuantidadeDePessoasServida() + " pessoa(s)" + "\n";
-				output += ((Prato)item).booleanToString();
-				output += "\n";
-			}
-		}
-		return output;
-	}
-
-	private void preencherCardapio() {
-		menu.add(new Prato(1, "Frango Grelhado", 22.50, 1,
-				"Acompanha arroz branco e purÍ de batata.", false));
-
-		menu.add(new Prato(2, "FilÈ Mignon", 27, 1,
-				"Acompanha feij„o preto e arroz branco.", false));
-
-		menu.add(new Prato(3, "Salm„o com Alcaparras", 53.50, 2,
-				"Acompanha arroz branco e batata doce.", false));
-
-		menu.add(new Prato(4, "Hamburger da Casa", 18, 1,
-				"Acompanha batata frita e molho barbecue", true));
-
-		// Bebida(id, nome, preco, quantidadeDeMl, diet, light)
-		menu.add(new Bebida(5, "¡gua Mineral Garrafa", 3.50, 500, false, false));
-
-		menu.add(new Bebida(6, "Suco de Laranja Copo", 5.50, 300, false, false));
-
-		menu.add(new Bebida(7, "Coca-Cola Lata", 4.50, 350, false, false));
-
-		menu.add(new Bebida(8, "Guaran· Diet Lata", 5, 350, true, false));
-	}
+    //@ public normal_behavior
+    //@ assigns \nothing;
+    public String listarPratos() {
+        String output = "";
+        for (Item item : menu) {
+            if (item instanceof Prato prato) {
+                output += "\n" + item.getNome() + " - " + prato.getDescricao() + "\n";
+                output += "Pre√ßo: R$ " + item.getPreco() + " - Serve " + prato.getQuantidadeDePessoasServida() + " pessoa(s)\n";
+                output += prato.booleanToString() + "\n";
+            }
+        }
+        return output;
+    }
 }

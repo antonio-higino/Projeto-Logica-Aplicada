@@ -1,33 +1,26 @@
 package br.ufrn.imd.modelo;
 
-/**
- * Funcion�rio do restaurante. Imut�vel: id e nome definidos no construtor.
- */
+/** Funcionário imutável, identificado por um id positivo. */
 //@ pure
-public class Funcionario {
+public final class Funcionario {
+    private final /*@ spec_public @*/ int id;
+    private final /*@ spec_public @*/ String nome;
+    //@ public invariant id > 0 && nome.length() > 0;
 
-	//@ spec_public
-	private final int id;
-	//@ spec_public
-	private final String nome;
+    //@ public normal_behavior
+    //@ requires id > 0 && nome.length() > 0;
+    //@ ensures this.id == id && this.nome == nome;
+    public Funcionario(int id, String nome) {
+        if (id <= 0 || nome.isEmpty()) throw new IllegalArgumentException("Funcionário inválido");
+        this.id = id;
+        this.nome = nome;
+    }
 
-	//@ public invariant id >= 1;
-	//@ public invariant !nome.isEmpty();
+    //@ public normal_behavior
+    //@ ensures \result == id;
+    public /*@ spec_pure helper @*/ int getId() { return id; }
 
-	//@ public normal_behavior
-	//@   requires id >= 1;
-	//@   requires !nome.isEmpty();
-	//@   ensures this.id == id && this.nome == nome;
-	public Funcionario(int id, String nome) {
-		this.id = id;
-		this.nome = nome;
-	}
-
-	public int getId() {
-		return id;
-	}
-
-	public String getNome() {
-		return nome;
-	}
+    //@ public normal_behavior
+    //@ ensures \result == nome;
+    public /*@ spec_pure helper @*/ String getNome() { return nome; }
 }

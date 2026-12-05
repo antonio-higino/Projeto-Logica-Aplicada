@@ -1,0 +1,7 @@
+tests\negativos\ContratoIncorreto.java:10: verify: The prover cannot establish an assertion (Postcondition: tests\negativos\ContratoIncorreto.java:9:) in method depositar
+    public void depositar(int valor) {
+                ^
+tests\negativos\ContratoIncorreto.java:9: verify: Associated declaration: tests\negativos\ContratoIncorreto.java:10:
+    //@ ensures saldo == \old(saldo) + valor;
+        ^
+2 verification failures

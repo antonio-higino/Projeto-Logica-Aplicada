@@ -1,43 +1,42 @@
 package br.ufrn.imd.modelo;
 
-/**
- * Item do card�pio. Imut�vel: id, nome e pre�o s�o definidos no construtor.
- */
+/** Produto imutável. Os preços do domínio são expressos em centavos. */
 //@ pure
 public abstract class Item {
+    private final /*@ spec_public @*/ int id;
+    private final /*@ spec_public @*/ String nome;
+    private final /*@ spec_public @*/ long precoEmCentavos;
 
-	//@ spec_public
-	private final int id;
-	//@ spec_public
-	private final String nome;
-	//@ spec_public
-	private final double preco;
+    //@ public invariant id > 0;
+    //@ public invariant nome.length() > 0;
+    //@ public invariant precoEmCentavos >= 0;
 
-	//@ public invariant id >= 1;
-	//@ public invariant !nome.isEmpty();
-	//@ public invariant preco >= 0;
+    //@ public normal_behavior
+    //@ requires id > 0 && nome.length() > 0 && precoEmCentavos >= 0;
+    //@ ensures this.id == id && this.nome == nome && this.precoEmCentavos == precoEmCentavos;
+    public Item(int id, String nome, long precoEmCentavos) {
+        if (id <= 0 || nome.isEmpty() || precoEmCentavos < 0) {
+            throw new IllegalArgumentException("Produto inválido");
+        }
+        this.id = id;
+        this.nome = nome;
+        this.precoEmCentavos = precoEmCentavos;
+    }
 
-	//@ public normal_behavior
-	//@   requires id >= 1;
-	//@   requires !nome.isEmpty();
-	//@   requires preco >= 0;
-	//@   ensures this.id == id && this.nome == nome && this.preco == preco;
-	public Item(int id, String nome, double preco) {
-		this.id = id;
-		this.nome = nome;
-		this.preco = preco;
-	}
+    //@ public normal_behavior
+    //@ ensures \result == id;
+    public final /*@ spec_pure helper @*/ int getId() { return id; }
 
-	public int getId() {
-		return id;
-	}
+    //@ public normal_behavior
+    //@ ensures \result == nome;
+    public final /*@ spec_pure helper @*/ String getNome() { return nome; }
 
-	public String getNome() {
-		return nome;
-	}
+    //@ public normal_behavior
+    //@ ensures \result == precoEmCentavos;
+    public final /*@ spec_pure helper @*/ long getPrecoEmCentavos() { return precoEmCentavos; }
 
-	//@ ensures \result >= 0;
-	public double getPreco() {
-		return preco;
-	}
+    /** Conversão para exibição. Os cálculos financeiros usam getPrecoEmCentavos(). */
+    //@ public normal_behavior
+    //@ ensures \result == precoEmCentavos / 100.0;
+    public final /*@ spec_pure helper @*/ double getPreco() { return precoEmCentavos / 100.0; }
 }

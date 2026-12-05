@@ -1,57 +1,38 @@
 package br.ufrn.imd.modelo;
 
 //@ pure
-public class Bebida extends Item {
+public final class Bebida extends Item {
+    private final /*@ spec_public @*/ int quantidadeDeMl;
+    private final /*@ spec_public @*/ boolean diet;
+    private final /*@ spec_public @*/ boolean light;
+    //@ public invariant quantidadeDeMl > 0;
 
-	//@ spec_public
-	private final int quantidadeDeMl;
-	//@ spec_public
-	private final boolean light;
-	//@ spec_public
-	private final boolean diet;
+    //@ public normal_behavior
+    //@ requires id > 0 && nome.length() > 0 && precoEmCentavos >= 0;
+    //@ requires quantidadeDeMl > 0;
+    //@ ensures getId() == id && getNome() == nome && getPrecoEmCentavos() == precoEmCentavos;
+    //@ ensures this.quantidadeDeMl == quantidadeDeMl && this.diet == diet && this.light == light;
+    public Bebida(int id, String nome, long precoEmCentavos, int quantidadeDeMl, boolean diet, boolean light) {
+        super(id, nome, precoEmCentavos);
+        if (!(quantidadeDeMl > 0)) throw new IllegalArgumentException("Quantidade inv√°lida");
+        this.quantidadeDeMl = quantidadeDeMl;
+        this.diet = diet;
+        this.light = light;
+    }
 
-	//@ public invariant quantidadeDeMl > 0;
+    //@ public normal_behavior
+    //@ ensures \result == quantidadeDeMl;
+    public /*@ spec_pure helper @*/ int getQuantidadeDeMl() { return quantidadeDeMl; }
 
-	//@ public normal_behavior
-	//@   requires id >= 1;
-	//@   requires !nome.isEmpty();
-	//@   requires preco >= 0;
-	//@   requires quantidadeDeMl > 0;
-	//@   ensures getId() == id && getNome() == nome && getPreco() == preco;
-	//@   ensures this.quantidadeDeMl == quantidadeDeMl;
-	//@   ensures this.diet == diet && this.light == light;
-	public Bebida(int id, String nome, double preco, int quantidadeDeMl,
-			boolean diet, boolean light) {
-		super(id, nome, preco);
-		this.quantidadeDeMl = quantidadeDeMl;
-		this.diet = diet;
-		this.light = light;
-	}
+    //@ public normal_behavior
+    //@ ensures \result == diet;
+    public /*@ spec_pure helper @*/ boolean isDiet() { return diet; }
 
-	public int getQuantidadeDeMl() {
-		return quantidadeDeMl;
-	}
+    //@ public normal_behavior
+    //@ ensures \result == light;
+    public /*@ spec_pure helper @*/ boolean isLight() { return light; }
 
-	public boolean isLight() {
-		return light;
-	}
-
-	public boolean isDiet() {
-		return diet;
-	}
-
-	public String booleanToString() {
-		String output = "";
-		if(isDiet()) {
-			output += "… DIET ";
-		}else {
-			output += "N√O … DIET ";
-		}
-		if(isLight()) {
-			output += "/ … LIGHT";
-		}else {
-			output += "/ N√O … LIGHT";
-		}
-		return output;
-	}
+    //@ public normal_behavior
+    //@ ensures \result.length() > 0;
+    public String booleanToString() { return (diet ? "√â DIET " : "N√ÉO √â DIET ") + (light ? "/ √â LIGHT" : "/ N√ÉO √â LIGHT"); }
 }

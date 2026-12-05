@@ -1,12 +1,12 @@
 package br.ufrn.imd.modelo;
 
+/** Abstração monetária compartilhada por Pedido e Comanda. */
 public interface CalculoValorTotal {
+    //@ public normal_behavior
+    //@ ensures \result >= 0;
+    /*@ spec_pure @*/ long getTotalEmCentavos();
 
-	/**
-	 * Calcula o valor total sem alterar o estado do objeto.
-	 */
-	//@ public normal_behavior
-	//@   assigns \nothing;
-	//@   ensures \result >= 0;
-	/*@ pure @*/ double calcularValorTotal();
+    //@ public normal_behavior
+    //@ ensures \result == getTotalEmCentavos() / 100.0;
+    /*@ spec_pure @*/ double calcularValorTotal();
 }

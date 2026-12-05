@@ -1,0 +1,67 @@
+{
+  "java": "21.0.9",
+  "openjml": "21.0.29",
+  "prover_reported_by_openjml": "z3-5.1.0",
+  "java_checks": 2419,
+  "extra_java_guards": 2,
+  "rac_checks": 2419,
+  "selected_esc_valid": 66,
+  "methods_with_body": 73,
+  "abstract_methods": 2,
+  "full_esc": {
+    "valid": 66,
+    "unestablished": 5,
+    "timeout": 2
+  },
+  "pending_methods": [
+    {
+      "metodo": "br.ufrn.imd.dao.Cardapio.listarBebidas",
+      "parametros": "",
+      "resultado": "TIMEOUT"
+    },
+    {
+      "metodo": "br.ufrn.imd.dao.Cardapio.listarPratos",
+      "parametros": "",
+      "resultado": "TIMEOUT"
+    },
+    {
+      "metodo": "br.ufrn.imd.dao.FilaDaCozinha.retirarPedido",
+      "parametros": "",
+      "resultado": "with warnings"
+    },
+    {
+      "metodo": "br.ufrn.imd.modelo.Pedido.getItens",
+      "parametros": "",
+      "resultado": "with warnings"
+    },
+    {
+      "metodo": "br.ufrn.imd.modelo.Pedido.listarItens",
+      "parametros": "",
+      "resultado": "with warnings"
+    },
+    {
+      "metodo": "br.ufrn.imd.modelo.Comanda.getPedidos",
+      "parametros": "",
+      "resultado": "with warnings"
+    },
+    {
+      "metodo": "br.ufrn.imd.modelo.Comanda.listarPedidos",
+      "parametros": "",
+      "resultado": "with warnings"
+    }
+  ],
+  "source_sha256": {
+    "src/br/ufrn/imd/dao/Banco.java": "4385cd5e71ccbe57feb0e31d85d523c8e9be744a8fd3abfea7b3495672121122",
+    "src/br/ufrn/imd/dao/Cardapio.java": "6fb73a51b9ebfd888c2b0daec8342faf5cd6891fb61f4c7ec01ede8731daf964",
+    "src/br/ufrn/imd/dao/ComandaDAO.java": "ff9d205bfaa182c8d8f961c8cee73d608f2ebf1046c4d50c9a89f47b32b98aa0",
+    "src/br/ufrn/imd/dao/FilaDaCozinha.java": "7d07a55b34f9cbd362f7ac36b182dbb506649a6ae5895180b673b6caa1b9856c",
+    "src/br/ufrn/imd/dao/FuncionarioDAO.java": "c577e95177f8248ac94134e59e0b91fe57fef6e3857b181a7a382b371dbf7473",
+    "src/br/ufrn/imd/modelo/Bebida.java": "fa058bb572b44b09957f83b2ade4b609084d7fd1bd55dbd1a2845e2ba7a81468",
+    "src/br/ufrn/imd/modelo/CalculoValorTotal.java": "5c6e1f5ad3fad45124f2a59d366b416459e409745b67bef26e2e6752252b77f1",
+    "src/br/ufrn/imd/modelo/Comanda.java": "eb244abff88e9e0a8770c8f558d6ce6f8107dd95c03d23a869177d332862c4bd",
+    "src/br/ufrn/imd/modelo/Funcionario.java": "a1c9bfe6381b20e92a0ee0d2e6838f7b52e30b842bb611b5135dd1c653afccec",
+    "src/br/ufrn/imd/modelo/Item.java": "1be25ff1cc0159f6686ba20951279ca99b873d7dabc8236871e6f63bc5792b5f",
+    "src/br/ufrn/imd/modelo/Pedido.java": "2086a691f8266ee04cdeabea1c98ff6a4d7e215648892c58b786b334c8bca43e",
+    "src/br/ufrn/imd/modelo/Prato.java": "342f336bf7be6220f5739cc2b024fa9f03da1670e808068f39a7ba534a049f7e"
+  }
+}

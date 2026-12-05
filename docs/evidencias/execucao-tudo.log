@@ -1,0 +1,274 @@
+[ambiente-java]
+java version "21.0.9" 2025-10-21 LTS
+Java(TM) SE Runtime Environment (build 21.0.9+7-LTS-338)
+Java HotSpot(TM) 64-Bit Server VM (build 21.0.9+7-LTS-338, mixed mode, sharing)
+[ambiente-javac]
+javac 21.0.9
+[javac]
+[testes-java]
+PASSOU: 2419 verificações de comportamento
+[entradas-invalidas-java]
+PASSOU: 2 defesas Java para entradas fora das pré-condições
+[ambiente-openjml]
+openjml 21.0.29
+[sintaxe]
+[esc]
+Proving methods in br.ufrn.imd.dao.Banco
+Starting proof of br.ufrn.imd.dao.Banco.Banco() with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.Banco.Banco() with prover z3-5.1.0 - no warnings [0,36 secs]
+Starting proof of br.ufrn.imd.dao.Banco.adicionarSaldo(long) with prover z3-5.1.0
+Method assertions are validated [0,21 secs]
+Completed proof of br.ufrn.imd.dao.Banco.adicionarSaldo(long) with prover z3-5.1.0 - no warnings [0,26 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getBancoComandas() with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getBancoComandas() with prover z3-5.1.0 - no warnings [0,19 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getBancoFuncionarios() with prover z3-5.1.0
+Method assertions are validated [0,15 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getBancoFuncionarios() with prover z3-5.1.0 - no warnings [0,17 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getCardapio() with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getCardapio() with prover z3-5.1.0 - no warnings [0,17 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getFilaDaCozinha() with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getFilaDaCozinha() with prover z3-5.1.0 - no warnings [0,17 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getInstance() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getInstance() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSaldoDoCaixa() with prover z3-5.1.0
+Method assertions are validated [2,27 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSaldoDoCaixa() with prover z3-5.1.0 - no warnings [2,29 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSaldoEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSaldoEmCentavos() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSenhaDoSistema() with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSenhaDoSistema() with prover z3-5.1.0 - no warnings [0,14 secs]
+Completed proving methods in br.ufrn.imd.dao.Banco [3,99 secs]
+Proving methods in br.ufrn.imd.dao.ComandaDAO
+Starting proof of br.ufrn.imd.dao.ComandaDAO.ComandaDAO() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.ComandaDAO() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.buscarComanda(int) with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.buscarComanda(int) with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.cadastrarComanda(br.ufrn.imd.modelo.Comanda) with prover z3-5.1.0
+Method assertions are validated [0,31 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.cadastrarComanda(br.ufrn.imd.modelo.Comanda) with prover z3-5.1.0 - no warnings [0,37 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.gerarProximoId() with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.gerarProximoId() with prover z3-5.1.0 - no warnings [0,14 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica(int) with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica(int) with prover z3-5.1.0 - no warnings [0,14 secs]
+Completed proving methods in br.ufrn.imd.dao.ComandaDAO [0,85 secs]
+Proving methods in br.ufrn.imd.dao.FuncionarioDAO
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario(String) with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario(String) with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.buscarId(int) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.buscarId(int) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario(br.ufrn.imd.modelo.Funcionario) with prover z3-5.1.0
+Method assertions are validated [0,27 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario(br.ufrn.imd.modelo.Funcionario) with prover z3-5.1.0 - no warnings [0,30 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId() with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId() with prover z3-5.1.0 - no warnings [0,14 secs]
+Completed proving methods in br.ufrn.imd.dao.FuncionarioDAO [0,76 secs]
+Proving methods in br.ufrn.imd.dao.Cardapio
+Starting proof of br.ufrn.imd.dao.Cardapio.Cardapio() with prover z3-5.1.0
+Method assertions are validated [1,39 secs]
+Completed proof of br.ufrn.imd.dao.Cardapio.Cardapio() with prover z3-5.1.0 - no warnings [1,44 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.existeItem(int) with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.dao.Cardapio.existeItem(int) with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.getItemEspecifico(int) with prover z3-5.1.0
+Method assertions are validated [0,14 secs]
+Completed proof of br.ufrn.imd.dao.Cardapio.getItemEspecifico(int) with prover z3-5.1.0 - no warnings [0,16 secs]
+Skipping proof of br.ufrn.imd.dao.Cardapio.listarBebidas() (Skipping br.ufrn.imd.dao.Cardapio.listarBebidas because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Skipping proof of br.ufrn.imd.dao.Cardapio.listarPratos() (Skipping br.ufrn.imd.dao.Cardapio.listarPratos because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Completed proving methods in br.ufrn.imd.dao.Cardapio [1,70 secs]
+Proving methods in br.ufrn.imd.dao.FilaDaCozinha
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0
+Method assertions are validated [0,20 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0 - no warnings [0,22 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.estaVazia() with prover z3-5.1.0
+Method assertions are validated [0,08 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.estaVazia() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.listarPedidos() with prover z3-5.1.0
+Method assertions are validated [0,13 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.listarPedidos() with prover z3-5.1.0 - no warnings [0,15 secs]
+Skipping proof of br.ufrn.imd.dao.FilaDaCozinha.retirarPedido() (Skipping br.ufrn.imd.dao.FilaDaCozinha.retirarPedido because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Completed proving methods in br.ufrn.imd.dao.FilaDaCozinha [0,66 secs]
+Proving methods in br.ufrn.imd.modelo.Pedido
+Starting proof of br.ufrn.imd.modelo.Pedido.Pedido(int,String,br.ufrn.imd.dao.Cardapio) with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.Pedido(int,String,br.ufrn.imd.dao.Cardapio) with prover z3-5.1.0 - no warnings [0,12 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.adicionarItem(int) with prover z3-5.1.0
+Method assertions are validated [0,59 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.adicionarItem(int) with prover z3-5.1.0 - no warnings [0,69 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.calcularValorTotal() with prover z3-5.1.0
+Method assertions are validated [4,56 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.calcularValorTotal() with prover z3-5.1.0 - no warnings [4,58 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.encerrar() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.encerrar() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getId() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getId() with prover z3-5.1.0 - no warnings [0,13 secs]
+Skipping proof of br.ufrn.imd.modelo.Pedido.getItens() (Skipping br.ufrn.imd.modelo.Pedido.getItens because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Starting proof of br.ufrn.imd.modelo.Pedido.getNomeDoCliente() with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getNomeDoCliente() with prover z3-5.1.0 - no warnings [0,12 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getTotalEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,11 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getTotalEmCentavos() with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getValorTotal() with prover z3-5.1.0
+Method assertions are validated [2,48 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getValorTotal() with prover z3-5.1.0 - no warnings [2,51 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.isEncerrado() with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.isEncerrado() with prover z3-5.1.0 - no warnings [0,13 secs]
+Skipping proof of br.ufrn.imd.modelo.Pedido.listarItens() (Skipping br.ufrn.imd.modelo.Pedido.listarItens because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Completed proving methods in br.ufrn.imd.modelo.Pedido [8,64 secs]
+Proving methods in br.ufrn.imd.modelo.CalculoValorTotal
+Skipping proof of br.ufrn.imd.modelo.CalculoValorTotal.calcularValorTotal() (Skipping br.ufrn.imd.modelo.CalculoValorTotal.calcularValorTotal because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Skipping proof of br.ufrn.imd.modelo.CalculoValorTotal.getTotalEmCentavos() (Skipping br.ufrn.imd.modelo.CalculoValorTotal.getTotalEmCentavos because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Completed proving methods in br.ufrn.imd.modelo.CalculoValorTotal [0,00 secs]
+Proving methods in br.ufrn.imd.modelo.Item
+Starting proof of br.ufrn.imd.modelo.Item.Item(int,String,long) with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Item.Item(int,String,long) with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getId() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getId() with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getNome() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getNome() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getPreco() with prover z3-5.1.0
+Method assertions are validated [3,07 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getPreco() with prover z3-5.1.0 - no warnings [3,09 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getPrecoEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getPrecoEmCentavos() with prover z3-5.1.0 - no warnings [0,09 secs]
+Completed proving methods in br.ufrn.imd.modelo.Item [3,50 secs]
+Proving methods in br.ufrn.imd.modelo.Funcionario
+Starting proof of br.ufrn.imd.modelo.Funcionario.Funcionario(int,String) with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.Funcionario(int,String) with prover z3-5.1.0 - no warnings [0,13 secs]
+Starting proof of br.ufrn.imd.modelo.Funcionario.getId() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.getId() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Funcionario.getNome() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.getNome() with prover z3-5.1.0 - no warnings [0,09 secs]
+Completed proving methods in br.ufrn.imd.modelo.Funcionario [0,31 secs]
+Proving methods in br.ufrn.imd.modelo.Comanda
+Starting proof of br.ufrn.imd.modelo.Comanda.Comanda(int,String) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.Comanda(int,String) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.adicionarPedido(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0
+Method assertions are validated [0,35 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.adicionarPedido(br.ufrn.imd.modelo.Pedido) with prover z3-5.1.0 - no warnings [0,38 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.calcularValorTotal() with prover z3-5.1.0
+Method assertions are validated [16,31 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.calcularValorTotal() with prover z3-5.1.0 - no warnings [16,34 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getId() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getId() with prover z3-5.1.0 - no warnings [0,10 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getNomeDoCliente() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getNomeDoCliente() with prover z3-5.1.0 - no warnings [0,09 secs]
+Skipping proof of br.ufrn.imd.modelo.Comanda.getPedidos() (Skipping br.ufrn.imd.modelo.Comanda.getPedidos because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Starting proof of br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getTotalEmCentavos() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getTotalEmCentavos() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getValorTotal() with prover z3-5.1.0
+Method assertions are validated [2,73 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getValorTotal() with prover z3-5.1.0 - no warnings [2,75 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.isFoiPaga() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.isFoiPaga() with prover z3-5.1.0 - no warnings [0,10 secs]
+Skipping proof of br.ufrn.imd.modelo.Comanda.listarPedidos() (Skipping br.ufrn.imd.modelo.Comanda.listarPedidos because it does not match br.ufrn.imd.dao.Banco.Banco,br.ufrn.imd.dao.Banco.adicionarSaldo,br.ufrn.imd.dao.Banco.getBancoComandas,br.ufrn.imd.dao.Banco.getBancoFuncionarios,br.ufrn.imd.dao.Banco.getCardapio,br.ufrn.imd.dao.Banco.getFilaDaCozinha,br.ufrn.imd.dao.Banco.getInstance,br.ufrn.imd.dao.Banco.getSaldoDoCaixa,br.ufrn.imd.dao.Banco.getSaldoEmCentavos,br.ufrn.imd.dao.Banco.getSenhaDoSistema,br.ufrn.imd.dao.Cardapio.Cardapio,br.ufrn.imd.dao.Cardapio.existeItem,br.ufrn.imd.dao.Cardapio.getItemEspecifico,br.ufrn.imd.dao.ComandaDAO.ComandaDAO,br.ufrn.imd.dao.ComandaDAO.buscarComanda,br.ufrn.imd.dao.ComandaDAO.cadastrarComanda,br.ufrn.imd.dao.ComandaDAO.gerarProximoId,br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica,br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha,br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila,br.ufrn.imd.dao.FilaDaCozinha.estaVazia,br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId,br.ufrn.imd.dao.FilaDaCozinha.listarPedidos,br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO,br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.buscarId,br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario,br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId,br.ufrn.imd.modelo.Bebida.Bebida,br.ufrn.imd.modelo.Bebida.booleanToString,br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl,br.ufrn.imd.modelo.Bebida.isDiet,br.ufrn.imd.modelo.Bebida.isLight,br.ufrn.imd.modelo.Comanda.Comanda,br.ufrn.imd.modelo.Comanda.adicionarPedido,br.ufrn.imd.modelo.Comanda.calcularValorTotal,br.ufrn.imd.modelo.Comanda.getId,br.ufrn.imd.modelo.Comanda.getNomeDoCliente,br.ufrn.imd.modelo.Comanda.getQuantidadeDePedidos,br.ufrn.imd.modelo.Comanda.getTotalEmCentavos,br.ufrn.imd.modelo.Comanda.getValorTotal,br.ufrn.imd.modelo.Comanda.isFoiPaga,br.ufrn.imd.modelo.Comanda.pagar,br.ufrn.imd.modelo.Funcionario.Funcionario,br.ufrn.imd.modelo.Funcionario.getId,br.ufrn.imd.modelo.Funcionario.getNome,br.ufrn.imd.modelo.Item.Item,br.ufrn.imd.modelo.Item.getId,br.ufrn.imd.modelo.Item.getNome,br.ufrn.imd.modelo.Item.getPreco,br.ufrn.imd.modelo.Item.getPrecoEmCentavos,br.ufrn.imd.modelo.Pedido.Pedido,br.ufrn.imd.modelo.Pedido.adicionarItem,br.ufrn.imd.modelo.Pedido.calcularValorTotal,br.ufrn.imd.modelo.Pedido.encerrar,br.ufrn.imd.modelo.Pedido.getId,br.ufrn.imd.modelo.Pedido.getNomeDoCliente,br.ufrn.imd.modelo.Pedido.getQuantidadeDeItens,br.ufrn.imd.modelo.Pedido.getTotalEmCentavos,br.ufrn.imd.modelo.Pedido.getValorTotal,br.ufrn.imd.modelo.Pedido.isEncerrado,br.ufrn.imd.modelo.Prato.Prato,br.ufrn.imd.modelo.Prato.booleanToString,br.ufrn.imd.modelo.Prato.getDescricao,br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida,br.ufrn.imd.modelo.Prato.isContemGluten)
+Starting proof of br.ufrn.imd.modelo.Comanda.pagar(br.ufrn.imd.dao.Banco) with prover z3-5.1.0
+Method assertions are validated [0,16 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.pagar(br.ufrn.imd.dao.Banco) with prover z3-5.1.0 - no warnings [0,17 secs]
+Completed proving methods in br.ufrn.imd.modelo.Comanda [20,22 secs]
+Proving methods in br.ufrn.imd.modelo.Bebida
+Starting proof of br.ufrn.imd.modelo.Bebida.Bebida(int,String,long,int,boolean,boolean) with prover z3-5.1.0
+Method assertions are validated [0,12 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.Bebida(int,String,long,int,boolean,boolean) with prover z3-5.1.0 - no warnings [0,14 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.booleanToString() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.booleanToString() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.isDiet() with prover z3-5.1.0
+Method assertions are validated [0,08 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.isDiet() with prover z3-5.1.0 - no warnings [0,08 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.isLight() with prover z3-5.1.0
+Method assertions are validated [0,07 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.isLight() with prover z3-5.1.0 - no warnings [0,08 secs]
+Completed proving methods in br.ufrn.imd.modelo.Bebida [0,48 secs]
+Proving methods in br.ufrn.imd.modelo.Prato
+Starting proof of br.ufrn.imd.modelo.Prato.Prato(int,String,long,int,String,boolean) with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.Prato(int,String,long,int,String,boolean) with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.booleanToString() with prover z3-5.1.0
+Method assertions are validated [0,10 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.booleanToString() with prover z3-5.1.0 - no warnings [0,11 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.getDescricao() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.getDescricao() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida() with prover z3-5.1.0 - no warnings [0,09 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.isContemGluten() with prover z3-5.1.0
+Method assertions are validated [0,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.isContemGluten() with prover z3-5.1.0 - no warnings [0,10 secs]
+Completed proving methods in br.ufrn.imd.modelo.Prato [0,50 secs]
+Summary:
+  Valid:        66
+  Invalid:      0
+  Infeasible:   0
+  Timeout:      0
+  Error:        0
+  Skipped:      9
+ TOTAL METHODS: 75
+ Classes:       7 proved of 12
+ DURATION:         42,3 secs
+
+[suporte-rac]
+[rac-compilacao]
+[rac-harness]
+[rac-testes]
+PASSOU: 2419 verificações de comportamento
+[rac-contrato-negativo]
+PASSOU: RAC detectou violação intencional de pré-condição
+[contraprova-esc]
+tests\negativos\ContratoIncorreto.java:10: verify: The prover cannot establish an assertion (Postcondition: tests\negativos\ContratoIncorreto.java:9:) in method depositar
+    public void depositar(int valor) {
+                ^
+tests\negativos\ContratoIncorreto.java:9: verify: Associated declaration: tests\negativos\ContratoIncorreto.java:10:
+    //@ ensures saldo == \old(saldo) + valor;
+        ^
+2 verification failures
+PASSOU: ESC rejeitou a implementacao intencionalmente incorreta.
+CONCLUIDO: Tudo. Logs em build/logs.
