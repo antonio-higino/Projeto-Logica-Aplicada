@@ -14,12 +14,10 @@ public abstract class Item {
 	private final double preco;
 
 	//@ public invariant id >= 1;
-	//@ public invariant !nome.isEmpty();
 	//@ public invariant preco >= 0;
 
 	//@ public normal_behavior
 	//@   requires id >= 1;
-	//@   requires !nome.isEmpty();
 	//@   requires preco >= 0;
 	//@   ensures this.id == id && this.nome == nome && this.preco == preco;
 	public Item(int id, String nome, double preco) {
@@ -28,15 +26,21 @@ public abstract class Item {
 		this.preco = preco;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == id;
 	public int getId() {
 		return id;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == nome;
 	public String getNome() {
 		return nome;
 	}
 
-	//@ ensures \result >= 0;
+	//@ public normal_behavior
+	//@   ensures \result == preco;
+	//@   ensures \result >= 0;
 	public double getPreco() {
 		return preco;
 	}

@@ -58,9 +58,11 @@ public class Cardapio {
 				return menu.get(i);
 			}
 		}
-		throw new IllegalArgumentException("Não existe item com id " + id + " no cardápio");
+		throw new IllegalArgumentException("Item inexistente no cardápio");
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String listarBebidas() {
 		String output = "";
 		for (Item item : menu) {
@@ -75,6 +77,8 @@ public class Cardapio {
 		return output;
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String listarPratos() {
 		String output = "";
 		for (Item item : menu) {

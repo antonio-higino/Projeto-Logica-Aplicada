@@ -33,7 +33,7 @@ public class ComandaDAO {
 	//@   signals_only IllegalArgumentException;
 	public void cadastrarComanda(Comanda comanda) {
 		if(buscarComanda(comanda.getId())) {
-			throw new IllegalArgumentException("Já existe comanda com id " + comanda.getId());
+			throw new IllegalArgumentException("Já existe comanda com este id");
 		}
 		comandas.add(comanda);
 	}
@@ -74,7 +74,7 @@ public class ComandaDAO {
 				return comandas.get(i);
 			}
 		}
-		throw new IllegalArgumentException("Não existe comanda com id " + id);
+		throw new IllegalArgumentException("Comanda inexistente");
 	}
 
 	//@ ensures \result <==> (\exists int i; 0 <= i < comandas.size(); comandas.get(i).getId() == id);

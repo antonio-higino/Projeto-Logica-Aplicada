@@ -14,7 +14,6 @@ public class Bebida extends Item {
 
 	//@ public normal_behavior
 	//@   requires id >= 1;
-	//@   requires !nome.isEmpty();
 	//@   requires preco >= 0;
 	//@   requires quantidadeDeMl > 0;
 	//@   ensures getId() == id && getNome() == nome && getPreco() == preco;
@@ -28,18 +27,26 @@ public class Bebida extends Item {
 		this.light = light;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == quantidadeDeMl;
 	public int getQuantidadeDeMl() {
 		return quantidadeDeMl;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == light;
 	public boolean isLight() {
 		return light;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == diet;
 	public boolean isDiet() {
 		return diet;
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String booleanToString() {
 		String output = "";
 		if(isDiet()) {

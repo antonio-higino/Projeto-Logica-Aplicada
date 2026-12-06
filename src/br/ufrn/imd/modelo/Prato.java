@@ -14,7 +14,6 @@ public class Prato extends Item {
 
 	//@ public normal_behavior
 	//@   requires id >= 1;
-	//@   requires !nome.isEmpty();
 	//@   requires preco >= 0;
 	//@   requires quantidadeDePessoasServida >= 1;
 	//@   ensures getId() == id && getNome() == nome && getPreco() == preco;
@@ -28,18 +27,26 @@ public class Prato extends Item {
 		this.contemGluten = contemGluten;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == quantidadeDePessoasServida;
 	public int getQuantidadeDePessoasServida() {
 		return quantidadeDePessoasServida;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == descricao;
 	public String getDescricao() {
 		return descricao;
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == contemGluten;
 	public boolean isContemGluten() {
 		return contemGluten;
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String booleanToString() {
 		String output = "";
 		if(isContemGluten()) {

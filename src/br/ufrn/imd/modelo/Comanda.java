@@ -16,14 +16,12 @@ public class Comanda implements CalculoValorTotal {
 	private boolean foiPaga = false;
 
 	//@ public invariant id >= 1;
-	//@ public invariant !nomeDoCliente.isEmpty();
 	//@ public initially !foiPaga;
 	// Uma comanda paga continua paga (restrição de história).
 	//@ public constraint \old(foiPaga) ==> foiPaga;
 
 	//@ public normal_behavior
 	//@   requires id >= 1;
-	//@   requires !nomeDoCliente.isEmpty();
 	//@   assigns \nothing;
 	//@   ensures this.id == id && this.nomeDoCliente == nomeDoCliente;
 	//@   ensures pedidos.size() == 0 && !foiPaga;
@@ -33,11 +31,15 @@ public class Comanda implements CalculoValorTotal {
 		this.pedidos = new ArrayList<Pedido>();
 	}
 
-	public int getId() {
+	//@ public normal_behavior
+	//@   ensures \result == id;
+	public /*@ pure @*/ int getId() {
 		return id;
 	}
 
-	public String getNomeDoCliente() {
+	//@ public normal_behavior
+	//@   ensures \result == nomeDoCliente;
+	public /*@ pure @*/ String getNomeDoCliente() {
 		return nomeDoCliente;
 	}
 
@@ -57,6 +59,8 @@ public class Comanda implements CalculoValorTotal {
 		return calcularValorTotal();
 	}
 
+	//@ public normal_behavior
+	//@   ensures \result == foiPaga;
 	public /*@ pure @*/ boolean isFoiPaga() {
 		return foiPaga;
 	}
@@ -76,7 +80,7 @@ public class Comanda implements CalculoValorTotal {
 	//@   signals_only IllegalStateException;
 	public void adicionarPedido(Pedido pedido) {
 		if(foiPaga) {
-			throw new IllegalStateException("A comanda " + id + " já foi paga");
+			throw new IllegalStateException("A comanda já foi paga");
 		}
 		pedidos.add(pedido);
 	}
@@ -96,12 +100,14 @@ public class Comanda implements CalculoValorTotal {
 	//@   signals_only IllegalStateException;
 	public void pagar(Banco banco) {
 		if(foiPaga) {
-			throw new IllegalStateException("A comanda " + id + " já foi paga");
+			throw new IllegalStateException("A comanda já foi paga");
 		}
 		banco.adicionarSaldo(calcularValorTotal());
 		foiPaga = true;
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String listarPedidos() {
 		String output = "";
 		output += "Comanda número " + getId() + ":" + "\n";

@@ -1,0 +1,378 @@
+Proving methods in br.ufrn.imd.modelo.Funcionario
+Starting proof of br.ufrn.imd.modelo.Funcionario.Funcionario(int,String) with prover z3_4_3
+Method assertions are validated [1,15 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.Funcionario(int,String) with prover z3_4_3 - no warnings [1,37 secs]
+Starting proof of br.ufrn.imd.modelo.Funcionario.getId() with prover z3_4_3
+Method assertions are validated [1,09 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.getId() with prover z3_4_3 - no warnings [1,11 secs]
+Starting proof of br.ufrn.imd.modelo.Funcionario.getNome() with prover z3_4_3
+Method assertions are validated [1,09 secs]
+Completed proof of br.ufrn.imd.modelo.Funcionario.getNome() with prover z3_4_3 - no warnings [1,11 secs]
+Completed proving methods in br.ufrn.imd.modelo.Funcionario [3,59 secs]
+Proving methods in br.ufrn.imd.modelo.Prato
+Starting proof of br.ufrn.imd.modelo.Prato.Prato(int,String,double,int,String,boolean) with prover z3_4_3
+Method assertions are validated [1,14 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.Prato(int,String,double,int,String,boolean) with prover z3_4_3 - no warnings [1,18 secs]
+Skipping proof of br.ufrn.imd.modelo.Prato.booleanToString() (excluded by skipesc)
+Starting proof of br.ufrn.imd.modelo.Prato.getDescricao() with prover z3_4_3
+Method assertions are validated [1,04 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.getDescricao() with prover z3_4_3 - no warnings [1,06 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida() with prover z3_4_3
+Method assertions are validated [1,08 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.getQuantidadeDePessoasServida() with prover z3_4_3 - no warnings [1,10 secs]
+Starting proof of br.ufrn.imd.modelo.Prato.isContemGluten() with prover z3_4_3
+Method assertions are validated [1,09 secs]
+Completed proof of br.ufrn.imd.modelo.Prato.isContemGluten() with prover z3_4_3 - no warnings [1,10 secs]
+Completed proving methods in br.ufrn.imd.modelo.Prato [4,50 secs]
+Proving methods in br.ufrn.imd.modelo.Item
+Starting proof of br.ufrn.imd.modelo.Item.Item(int,String,double) with prover z3_4_3
+Method assertions are validated [1,13 secs]
+Completed proof of br.ufrn.imd.modelo.Item.Item(int,String,double) with prover z3_4_3 - no warnings [1,15 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getId() with prover z3_4_3
+Method assertions are validated [1,07 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getId() with prover z3_4_3 - no warnings [1,08 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getNome() with prover z3_4_3
+Method assertions are validated [1,10 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getNome() with prover z3_4_3 - no warnings [1,12 secs]
+Starting proof of br.ufrn.imd.modelo.Item.getPreco() with prover z3_4_3
+Method assertions are validated [1,08 secs]
+Completed proof of br.ufrn.imd.modelo.Item.getPreco() with prover z3_4_3 - no warnings [1,09 secs]
+Completed proving methods in br.ufrn.imd.modelo.Item [4,44 secs]
+Proving methods in br.ufrn.imd.modelo.Pedido
+Starting proof of br.ufrn.imd.modelo.Pedido.Pedido(int,String,br.ufrn.imd.dao.Cardapio) with prover z3_4_3
+br.ufrn.imd.modelo.Pedido.Pedido Method assertions are INVALID
+src/br/ufrn/imd/modelo/Pedido.java:25: verify: The prover cannot establish an assertion (InvariantLeaveCaller: src/br/ufrn/imd/dao/Cardapio.java:14:) in method Pedido: (Parameter: cardapio, Caller: br.ufrn.imd.modelo.Pedido.Pedido(int,java.lang.String,br.ufrn.imd.dao.Cardapio), Callee: java.util.ArrayList.ArrayList())
+	public Pedido(int id, String nomeDoCliente, Cardapio cardapio) {
+	                                                     ^
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: Associated declaration: src/br/ufrn/imd/modelo/Pedido.java:25:
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+src/br/ufrn/imd/modelo/Pedido.java:25: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/Cardapio.java:14:) in method Pedido: br.ufrn.imd.modelo.Pedido.Pedido(int,java.lang.String,br.ufrn.imd.dao.Cardapio) (parameter cardapio)
+	public Pedido(int id, String nomeDoCliente, Cardapio cardapio) {
+	                                                     ^
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: Associated declaration: src/br/ufrn/imd/modelo/Pedido.java:25:
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.modelo.Pedido.Pedido(int,String,br.ufrn.imd.dao.Cardapio) with prover z3_4_3 - with warnings [1,52 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.adicionarItem(int) with prover z3_4_3
+br.ufrn.imd.modelo.Pedido.adicionarItem Method assertions are INVALID
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: The prover cannot establish an assertion (Invariant) in method adicionarItem
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.modelo.Pedido.adicionarItem(int) with prover z3_4_3 - with warnings [1,58 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.calcularValorTotal() with prover z3_4_3
+Method assertions are validated [1,27 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.calcularValorTotal() with prover z3_4_3 - no warnings [1,31 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getId() with prover z3_4_3
+Method assertions are validated [1,18 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getId() with prover z3_4_3 - no warnings [1,20 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getItens() with prover z3_4_3
+br.ufrn.imd.modelo.Pedido.getItens Method assertions are INVALID
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: The prover cannot establish an assertion (Invariant) in method getItens
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.modelo.Pedido.getItens() with prover z3_4_3 - with warnings [1,27 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getNomeDoCliente() with prover z3_4_3
+Method assertions are validated [1,18 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getNomeDoCliente() with prover z3_4_3 - no warnings [1,19 secs]
+Starting proof of br.ufrn.imd.modelo.Pedido.getValorTotal() with prover z3_4_3
+Method assertions are validated [1,26 secs]
+Completed proof of br.ufrn.imd.modelo.Pedido.getValorTotal() with prover z3_4_3 - no warnings [1,28 secs]
+Skipping proof of br.ufrn.imd.modelo.Pedido.listarItens() (excluded by skipesc)
+Completed proving methods in br.ufrn.imd.modelo.Pedido [9,37 secs]
+Proving methods in br.ufrn.imd.modelo.CalculoValorTotal
+Completed proving methods in br.ufrn.imd.modelo.CalculoValorTotal [0,00 secs]
+Proving methods in br.ufrn.imd.dao.Cardapio
+Starting proof of br.ufrn.imd.dao.Cardapio.Cardapio() with prover z3_4_3
+br.ufrn.imd.dao.Cardapio.Cardapio Method assertions are INVALID
+/home/gustavo/Testejml/specs/java/lang/Iterable.jml:10: verify: The prover cannot establish an assertion (Invariant) in method Cardapio
+    //-RAC@ public invariant values.length >= 0;  // FIXME - should be implicit? (cf. gitbug686)
+                   ^
+Completed proof of br.ufrn.imd.dao.Cardapio.Cardapio() with prover z3_4_3 - with warnings [1,25 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.existeItem(int) with prover z3_4_3
+br.ufrn.imd.dao.Cardapio.existeItem Method assertions are INVALID
+src/br/ufrn/imd/dao/Cardapio.java:32: verify: The prover cannot establish an assertion (Postcondition: src/br/ufrn/imd/dao/Cardapio.java:24:) in method existeItem
+				return true;
+				^
+src/br/ufrn/imd/dao/Cardapio.java:24: verify: Associated declaration: src/br/ufrn/imd/dao/Cardapio.java:32:
+	//@ ensures \result <==> (\exists int i; 0 <= i < menu.size(); menu.get(i).getId() == id);
+	    ^
+Completed proof of br.ufrn.imd.dao.Cardapio.existeItem(int) with prover z3_4_3 - with warnings [1,19 secs]
+Starting proof of br.ufrn.imd.dao.Cardapio.getItemEspecifico(int) with prover z3_4_3
+br.ufrn.imd.dao.Cardapio.getItemEspecifico Method assertions are INVALID
+src/br/ufrn/imd/dao/Cardapio.java:61: verify: The prover cannot establish an assertion (InvariantExceptionExit: src/br/ufrn/imd/dao/Cardapio.java:14:) in method getItemEspecifico
+		throw new IllegalArgumentException("Item inexistente no cardápio");
+		^
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: Associated declaration: src/br/ufrn/imd/dao/Cardapio.java:61:
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+src/br/ufrn/imd/dao/Cardapio.java:58: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/Cardapio.java:14:) in method getItemEspecifico
+				return menu.get(i);
+				^
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: Associated declaration: src/br/ufrn/imd/dao/Cardapio.java:58:
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.dao.Cardapio.getItemEspecifico(int) with prover z3_4_3 - with warnings [1,58 secs]
+Skipping proof of br.ufrn.imd.dao.Cardapio.listarBebidas() (excluded by skipesc)
+Skipping proof of br.ufrn.imd.dao.Cardapio.listarPratos() (excluded by skipesc)
+Starting proof of br.ufrn.imd.dao.Cardapio.preencherCardapio() with prover z3_4_3
+br.ufrn.imd.dao.Cardapio.preencherCardapio Method assertions are INVALID
+src/br/ufrn/imd/dao/Cardapio.java:96: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/Cardapio.java:14:) in method preencherCardapio
+	private void preencherCardapio() {
+	             ^
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: Associated declaration: src/br/ufrn/imd/dao/Cardapio.java:96:
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.dao.Cardapio.preencherCardapio() with prover z3_4_3 - with warnings [1020,83 secs]
+Completed proving methods in br.ufrn.imd.dao.Cardapio [1024,86 secs]
+Proving methods in br.ufrn.imd.modelo.Bebida
+Starting proof of br.ufrn.imd.modelo.Bebida.Bebida(int,String,double,int,boolean,boolean) with prover z3_4_3
+Method assertions are validated [1,08 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.Bebida(int,String,double,int,boolean,boolean) with prover z3_4_3 - no warnings [1,10 secs]
+Skipping proof of br.ufrn.imd.modelo.Bebida.booleanToString() (excluded by skipesc)
+Starting proof of br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl() with prover z3_4_3
+Method assertions are validated [1,03 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.getQuantidadeDeMl() with prover z3_4_3 - no warnings [1,04 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.isDiet() with prover z3_4_3
+Method assertions are validated [1,05 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.isDiet() with prover z3_4_3 - no warnings [1,05 secs]
+Starting proof of br.ufrn.imd.modelo.Bebida.isLight() with prover z3_4_3
+Method assertions are validated [1,04 secs]
+Completed proof of br.ufrn.imd.modelo.Bebida.isLight() with prover z3_4_3 - no warnings [1,05 secs]
+Completed proving methods in br.ufrn.imd.modelo.Bebida [4,25 secs]
+Proving methods in br.ufrn.imd.modelo.Comanda
+Starting proof of br.ufrn.imd.modelo.Comanda.Comanda(int,String) with prover z3_4_3
+Method assertions are validated [1,15 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.Comanda(int,String) with prover z3_4_3 - no warnings [1,17 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.adicionarPedido(br.ufrn.imd.modelo.Pedido) with prover z3_4_3
+Method assertions are validated [1,26 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.adicionarPedido(br.ufrn.imd.modelo.Pedido) with prover z3_4_3 - no warnings [1,28 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.calcularValorTotal() with prover z3_4_3
+br.ufrn.imd.modelo.Comanda.calcularValorTotal Method assertions are INVALID
+src/br/ufrn/imd/modelo/Comanda.java:130: verify: The prover cannot establish an assertion (ExceptionalPostcondition: src/br/ufrn/imd/modelo/CalculoValorTotal.java:8:) in method calcularValorTotal
+			soma += pedidos.get(i).getValorTotal();
+			                                    ^
+src/br/ufrn/imd/modelo/CalculoValorTotal.java:8: verify: Associated declaration: src/br/ufrn/imd/modelo/Comanda.java:130:
+	//@ public normal_behavior
+	           ^
+Completed proof of br.ufrn.imd.modelo.Comanda.calcularValorTotal() with prover z3_4_3 - with warnings [1,22 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getId() with prover z3_4_3
+Method assertions are validated [1,10 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getId() with prover z3_4_3 - no warnings [1,11 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getNomeDoCliente() with prover z3_4_3
+Method assertions are validated [1,13 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getNomeDoCliente() with prover z3_4_3 - no warnings [1,14 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getPedidos() with prover z3_4_3
+Method assertions are validated [1,17 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getPedidos() with prover z3_4_3 - no warnings [1,19 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.getValorTotal() with prover z3_4_3
+Method assertions are validated [1,14 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.getValorTotal() with prover z3_4_3 - no warnings [1,16 secs]
+Starting proof of br.ufrn.imd.modelo.Comanda.isFoiPaga() with prover z3_4_3
+Method assertions are validated [1,13 secs]
+Completed proof of br.ufrn.imd.modelo.Comanda.isFoiPaga() with prover z3_4_3 - no warnings [1,14 secs]
+Skipping proof of br.ufrn.imd.modelo.Comanda.listarPedidos() (excluded by skipesc)
+Starting proof of br.ufrn.imd.modelo.Comanda.pagar(br.ufrn.imd.dao.Banco) with prover z3_4_3
+br.ufrn.imd.modelo.Comanda.pagar Method assertions are INVALID
+src/br/ufrn/imd/modelo/Comanda.java:101: verify: The prover cannot establish an assertion (Postcondition: src/br/ufrn/imd/modelo/Comanda.java:95:) in method pagar
+	public void pagar(Banco banco) {
+	            ^
+src/br/ufrn/imd/modelo/Comanda.java:95: verify: Associated declaration: src/br/ufrn/imd/modelo/Comanda.java:101:
+	//@   ensures banco.getSaldoDoCaixa() == \old(banco.getSaldoDoCaixa()) + \old(calcularValorTotal());
+	      ^
+Completed proof of br.ufrn.imd.modelo.Comanda.pagar(br.ufrn.imd.dao.Banco) with prover z3_4_3 - with warnings [1,33 secs]
+Completed proving methods in br.ufrn.imd.modelo.Comanda [10,80 secs]
+Proving methods in br.ufrn.imd.dao.Banco
+Starting proof of br.ufrn.imd.dao.Banco.Banco() with prover z3_4_3
+br.ufrn.imd.dao.Banco.Banco Method assertions are INVALID
+src/br/ufrn/imd/dao/Banco.java:18: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/Banco.java:16:) in method Banco
+	private Banco() {
+	        ^
+src/br/ufrn/imd/dao/Banco.java:16: verify: Associated declaration: src/br/ufrn/imd/dao/Banco.java:18:
+	//@ public invariant saldoDoCaixa >= 0;
+	           ^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: The prover cannot establish an assertion (Invariant) in method Banco
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: The prover cannot establish an assertion (Invariant) in method Banco
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.dao.Banco.Banco() with prover z3_4_3 - with warnings [2,46 secs]
+Starting proof of br.ufrn.imd.dao.Banco.adicionarSaldo(double) with prover z3_4_3
+br.ufrn.imd.dao.Banco.adicionarSaldo Method assertions are INVALID
+src/br/ufrn/imd/dao/Cardapio.java:14: verify: The prover cannot establish an assertion (Invariant) in method adicionarSaldo
+	//@ public invariant (\forall int i, j; 0 <= i < j < menu.size(); menu.get(i).getId() != menu.get(j).getId());
+	           ^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: The prover cannot establish an assertion (Invariant) in method adicionarSaldo
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.dao.Banco.adicionarSaldo(double) with prover z3_4_3 - with warnings [1,34 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getBancoComandas() with prover z3_4_3
+Method assertions are validated [1,27 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getBancoComandas() with prover z3_4_3 - no warnings [1,30 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getBancoFuncionarios() with prover z3_4_3
+Method assertions are validated [1,23 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getBancoFuncionarios() with prover z3_4_3 - no warnings [1,24 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getCardapio() with prover z3_4_3
+Method assertions are validated [1,25 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getCardapio() with prover z3_4_3 - no warnings [1,27 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getFilaDaCozinha() with prover z3_4_3
+Method assertions are validated [1,24 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getFilaDaCozinha() with prover z3_4_3 - no warnings [1,26 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getInstance() with prover z3_4_3
+br.ufrn.imd.dao.Banco.getInstance Method assertions are INVALID
+src/br/ufrn/imd/dao/Banco.java:29: verify: The prover cannot establish an assertion (Assignable: src/br/ufrn/imd/dao/Banco.java:25:) in method getInstance: \everything
+			banco = new Banco();
+			        ^
+src/br/ufrn/imd/dao/Banco.java:25: verify: Associated declaration: src/br/ufrn/imd/dao/Banco.java:29:
+	//@ assigns banco;
+	    ^
+Completed proof of br.ufrn.imd.dao.Banco.getInstance() with prover z3_4_3 - with warnings [1,08 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSaldoDoCaixa() with prover z3_4_3
+Method assertions are validated [1,22 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSaldoDoCaixa() with prover z3_4_3 - no warnings [1,24 secs]
+Starting proof of br.ufrn.imd.dao.Banco.getSenhaDoSistema() with prover z3_4_3
+Method assertions are validated [1,28 secs]
+Completed proof of br.ufrn.imd.dao.Banco.getSenhaDoSistema() with prover z3_4_3 - no warnings [1,29 secs]
+Completed proving methods in br.ufrn.imd.dao.Banco [12,49 secs]
+Proving methods in br.ufrn.imd.dao.ComandaDAO
+Starting proof of br.ufrn.imd.dao.ComandaDAO.ComandaDAO() with prover z3_4_3
+Method assertions are validated [1,13 secs]
+Completed proof of br.ufrn.imd.dao.ComandaDAO.ComandaDAO() with prover z3_4_3 - no warnings [1,14 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.buscarComanda(int) with prover z3_4_3
+br.ufrn.imd.dao.ComandaDAO.buscarComanda Method assertions are INVALID
+src/br/ufrn/imd/dao/ComandaDAO.java:88: verify: The prover cannot establish an assertion (Postcondition: src/br/ufrn/imd/dao/ComandaDAO.java:80:) in method buscarComanda
+				return true;
+				^
+src/br/ufrn/imd/dao/ComandaDAO.java:80: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:88:
+	//@ ensures \result <==> (\exists int i; 0 <= i < comandas.size(); comandas.get(i).getId() == id);
+	    ^
+Completed proof of br.ufrn.imd.dao.ComandaDAO.buscarComanda(int) with prover z3_4_3 - with warnings [1,20 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.cadastrarComanda(br.ufrn.imd.modelo.Comanda) with prover z3_4_3
+br.ufrn.imd.dao.ComandaDAO.cadastrarComanda Method assertions are INVALID
+src/br/ufrn/imd/dao/ComandaDAO.java:35: verify: The prover cannot establish an assertion (InvariantExceptionExit: src/br/ufrn/imd/dao/ComandaDAO.java:16:) in method cadastrarComanda
+		if(buscarComanda(comanda.getId())) {
+		                ^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:35:
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+src/br/ufrn/imd/dao/ComandaDAO.java:35: verify: The prover cannot establish an assertion (ExceptionList: src/br/ufrn/imd/dao/ComandaDAO.java:33:) in method cadastrarComanda
+		if(buscarComanda(comanda.getId())) {
+		                ^
+src/br/ufrn/imd/dao/ComandaDAO.java:33: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:35:
+	//@   signals_only IllegalArgumentException;
+	      ^
+src/br/ufrn/imd/dao/ComandaDAO.java:35: verify: The prover cannot establish an assertion (ExceptionalPostcondition: src/br/ufrn/imd/dao/ComandaDAO.java:25:) in method cadastrarComanda
+		if(buscarComanda(comanda.getId())) {
+		                ^
+src/br/ufrn/imd/dao/ComandaDAO.java:25: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:35:
+	//@ public normal_behavior
+	           ^
+src/br/ufrn/imd/dao/ComandaDAO.java:34: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/ComandaDAO.java:16:) in method cadastrarComanda
+	public void cadastrarComanda(Comanda comanda) {
+	            ^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:34:
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+src/br/ufrn/imd/dao/ComandaDAO.java:34: verify: The prover cannot establish an assertion (Postcondition: src/br/ufrn/imd/dao/ComandaDAO.java:28:) in method cadastrarComanda
+	public void cadastrarComanda(Comanda comanda) {
+	            ^
+src/br/ufrn/imd/dao/ComandaDAO.java:28: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:34:
+	//@   ensures buscarComanda(comanda.getId());
+	      ^
+Completed proof of br.ufrn.imd.dao.ComandaDAO.cadastrarComanda(br.ufrn.imd.modelo.Comanda) with prover z3_4_3 - with warnings [1,77 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.gerarProximoId() with prover z3_4_3
+br.ufrn.imd.dao.ComandaDAO.gerarProximoId Method assertions are INVALID
+src/br/ufrn/imd/dao/ComandaDAO.java:51: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/ComandaDAO.java:16:) in method gerarProximoId
+		return contadorParaId;
+		^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:51:
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.dao.ComandaDAO.gerarProximoId() with prover z3_4_3 - with warnings [1,09 secs]
+Starting proof of br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica(int) with prover z3_4_3
+br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica Method assertions are INVALID
+src/br/ufrn/imd/dao/ComandaDAO.java:77: verify: The prover cannot establish an assertion (InvariantExceptionExit: src/br/ufrn/imd/dao/ComandaDAO.java:16:) in method getComandaEspecifica
+		throw new IllegalArgumentException("Comanda inexistente");
+		^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:77:
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+src/br/ufrn/imd/dao/ComandaDAO.java:74: verify: The prover cannot establish an assertion (InvariantExit: src/br/ufrn/imd/dao/ComandaDAO.java:16:) in method getComandaEspecifica
+				return comandas.get(i);
+				^
+src/br/ufrn/imd/dao/ComandaDAO.java:16: verify: Associated declaration: src/br/ufrn/imd/dao/ComandaDAO.java:74:
+	//@ public invariant (\forall int i, j; 0 <= i < j < comandas.size(); comandas.get(i).getId() != comandas.get(j).getId());
+	           ^
+Completed proof of br.ufrn.imd.dao.ComandaDAO.getComandaEspecifica(int) with prover z3_4_3 - with warnings [1,50 secs]
+Completed proving methods in br.ufrn.imd.dao.ComandaDAO [6,72 secs]
+Proving methods in br.ufrn.imd.dao.FuncionarioDAO
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO() with prover z3_4_3
+Method assertions are validated [1,10 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO() with prover z3_4_3 - no warnings [1,12 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario(String) with prover z3_4_3
+br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario Method assertions are INVALID
+src/br/ufrn/imd/dao/FuncionarioDAO.java:49: verify: The prover cannot establish an assertion (Postcondition: src/br/ufrn/imd/dao/FuncionarioDAO.java:41:) in method buscarFuncionario
+				return true;
+				^
+src/br/ufrn/imd/dao/FuncionarioDAO.java:41: verify: Associated declaration: src/br/ufrn/imd/dao/FuncionarioDAO.java:49:
+	//@ ensures \result <==> (\exists int i; 0 <= i < funcionarios.size(); funcionarios.get(i).getNome().equals(nome));
+	    ^
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario(String) with prover z3_4_3 - with warnings [1,28 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario(br.ufrn.imd.modelo.Funcionario) with prover z3_4_3
+br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario Method assertions are INVALID
+src/br/ufrn/imd/dao/FuncionarioDAO.java:24: verify: The prover cannot establish an assertion (Postcondition: src/br/ufrn/imd/dao/FuncionarioDAO.java:23:) in method cadastrarFuncionario
+	public void cadastrarFuncionario(Funcionario funcionario) {
+	            ^
+src/br/ufrn/imd/dao/FuncionarioDAO.java:23: verify: Associated declaration: src/br/ufrn/imd/dao/FuncionarioDAO.java:24:
+	//@   ensures buscarFuncionario(funcionario.getNome());
+	      ^
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.cadastrarFuncionario(br.ufrn.imd.modelo.Funcionario) with prover z3_4_3 - with warnings [1,21 secs]
+Starting proof of br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId() with prover z3_4_3
+Method assertions are validated [1,08 secs]
+Completed proof of br.ufrn.imd.dao.FuncionarioDAO.gerarProximoId() with prover z3_4_3 - no warnings [1,09 secs]
+Completed proving methods in br.ufrn.imd.dao.FuncionarioDAO [4,70 secs]
+Proving methods in br.ufrn.imd.dao.FilaDaCozinha
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha() with prover z3_4_3
+Method assertions are validated [1,07 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.FilaDaCozinha() with prover z3_4_3 - no warnings [1,09 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila(br.ufrn.imd.modelo.Pedido) with prover z3_4_3
+Method assertions are validated [1,14 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila(br.ufrn.imd.modelo.Pedido) with prover z3_4_3 - no warnings [1,15 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.estaVazia() with prover z3_4_3
+Method assertions are validated [1,09 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.estaVazia() with prover z3_4_3 - no warnings [1,10 secs]
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId() with prover z3_4_3
+Method assertions are validated [1,08 secs]
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId() with prover z3_4_3 - no warnings [1,09 secs]
+Skipping proof of br.ufrn.imd.dao.FilaDaCozinha.listarPedidos() (excluded by skipesc)
+Starting proof of br.ufrn.imd.dao.FilaDaCozinha.retirarPedido() with prover z3_4_3
+br.ufrn.imd.dao.FilaDaCozinha.retirarPedido Method assertions are INVALID
+src/br/ufrn/imd/dao/FilaDaCozinha.java:52: verify: The prover cannot establish an assertion (ExceptionalPostcondition: src/br/ufrn/imd/dao/FilaDaCozinha.java:38:) in method retirarPedido
+		return fila.remove(0);
+		                  ^
+src/br/ufrn/imd/dao/FilaDaCozinha.java:38: verify: Associated declaration: src/br/ufrn/imd/dao/FilaDaCozinha.java:52:
+	//@ public normal_behavior
+	           ^
+src/br/ufrn/imd/dao/FilaDaCozinha.java:49: verify: The prover cannot establish an assertion (ExceptionList: src/br/ufrn/imd/dao/FilaDaCozinha.java:47:) in method retirarPedido
+		if(estaVazia()) {
+		            ^
+src/br/ufrn/imd/dao/FilaDaCozinha.java:47: verify: Associated declaration: src/br/ufrn/imd/dao/FilaDaCozinha.java:49:
+	//@   signals_only IllegalStateException;
+	      ^
+Completed proof of br.ufrn.imd.dao.FilaDaCozinha.retirarPedido() with prover z3_4_3 - with warnings [1,48 secs]
+Completed proving methods in br.ufrn.imd.dao.FilaDaCozinha [5,91 secs]
+Summary:
+  Valid:        39
+  Invalid:      19
+  Infeasible:   0
+  Timeout:      0
+  Error:        0
+  Skipped:      7
+ TOTAL METHODS: 65
+ Classes:       3 proved of 12
+ Model Classes: 0
+ Model methods: 0 proved of 0
+ DURATION:       1093,6 secs
+
+53 verification failures

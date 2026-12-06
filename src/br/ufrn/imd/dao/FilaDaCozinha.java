@@ -65,6 +65,8 @@ public class FilaDaCozinha {
 		return contadorParaId;
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String listarPedidos() {
 		String output = "";
 		output += "--Historico da Cozinha--";

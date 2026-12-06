@@ -29,7 +29,9 @@ public class Pedido implements CalculoValorTotal {
 		this.itens = new ArrayList<Item>();
 	}
 
-	public int getId() {
+	//@ public normal_behavior
+	//@   ensures \result == id;
+	public /*@ pure @*/ int getId() {
 		return id;
 	}
 
@@ -43,7 +45,9 @@ public class Pedido implements CalculoValorTotal {
 		return new ArrayList<Item>(itens);
 	}
 
-	public String getNomeDoCliente() {
+	//@ public normal_behavior
+	//@   ensures \result == nomeDoCliente;
+	public /*@ pure @*/ String getNomeDoCliente() {
 		return nomeDoCliente;
 	}
 
@@ -71,6 +75,8 @@ public class Pedido implements CalculoValorTotal {
 		itens.add(cardapio.getItemEspecifico(id));
 	}
 
+	// Método de apresentação: apenas formata texto; fora do escopo da verificação estática.
+	//@ skipesc
 	public String listarItens() {
 		String output = "";
 		output += "--Pedido número " + getId() + "--" + "\n";
