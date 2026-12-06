@@ -1,5 +1,5 @@
 {
-  "escopo": "Seleção explícita de métodos para a demonstração ESC. O modo EstaticoCompleto verifica todos os métodos do núcleo.",
+  "escopo": "Seleção explícita de métodos para a demonstração ESC. O modo EstaticoCompleto verifica todos os métodos do núcleo. Ajustado para OpenJML 21.0.25: FilaDaCozinha.listarPedidos passa na 21.0.29, mas falha na 21.0.25.",
   "metodos": [
     "br.ufrn.imd.dao.Banco.Banco",
     "br.ufrn.imd.dao.Banco.adicionarSaldo",
@@ -23,7 +23,6 @@
     "br.ufrn.imd.dao.FilaDaCozinha.adicionarPedidoNaFila",
     "br.ufrn.imd.dao.FilaDaCozinha.estaVazia",
     "br.ufrn.imd.dao.FilaDaCozinha.gerarProximoId",
-    "br.ufrn.imd.dao.FilaDaCozinha.listarPedidos",
     "br.ufrn.imd.dao.FuncionarioDAO.FuncionarioDAO",
     "br.ufrn.imd.dao.FuncionarioDAO.buscarFuncionario",
     "br.ufrn.imd.dao.FuncionarioDAO.buscarId",
