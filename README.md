@@ -66,7 +66,7 @@ A diferença de um método é `dao.FilaDaCozinha.listarPedidos`: o ESC da 21.0.2
 
 ## Referências
 
-- Material fornecido: _Aula 18 - JML / OpenJML_, 2026. Contratos, invariantes, pureza, histórico, laços, aliasing, aritmética e verificação modular.
+- Material: _Aula 18 - JML / OpenJML_, 2026. Contratos, invariantes, pureza, histórico, laços, aliasing, aritmética e verificação modular.
 - [Tutorial oficial do OpenJML](https://www.openjml.org/tutorial/).
 - [Métodos em especificações](https://www.openjml.org/tutorial/MethodsInSpecifications).
 - [Compilação e execução RAC](https://www.openjml.org/tutorial/RACCompilation).
