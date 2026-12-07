@@ -2,45 +2,56 @@
 
 Projeto final de Lógica Aplicada à Engenharia de Software. O núcleo gerencia produtos, pedidos, comandas, funcionários, fila da cozinha e caixa em memória. O problema é manter consistentes os itens solicitados, o total cobrado e o valor creditado ao restaurante.
 
-Esta revisão parte da `gustavo-feature`. A `main` preserva o sistema original. A interface JavaFX está fora do escopo: os scripts compilam somente `modelo` e `dao`. O Eclipse está configurado para Java 21 e exclui `controle`, `visao` e `MainApp`.
+A interface JavaFX está fora do escopo: os scripts compilam somente `modelo` e `dao`.
 
 ## Execução
 
-Pré-requisitos: **JDK 21**, **OpenJML da série 21** e PowerShell. Ambiente utilizado: Java/javac 21.0.9, OpenJML 21.0.29 e provador padrão identificado como `z3-5.1.0` nos logs. Não é necessário JavaFX, Maven, Gradle, JUnit ou rede para executar as verificações.
+Pré-requisitos: **JDK 21**, **OpenJML 21.0.25** (build `ubuntu-22.04`) e bash. Ambiente da apresentação: Ubuntu 22.04, `scripts/verificar.sh`, OpenJML 21.0.25 instalado em `~/openjml21` e provador `z3_4_3`. A versão 21.0.29 (Windows, `scripts/verificar.ps1`, provador `z3-5.1.0`) foi usada pelo Antonio das anotações e tem evidências separadas. Não é necessário JavaFX, Maven, Gradle, JUnit ou rede para executar as verificações.
 
 Na raiz do projeto:
 
-```powershell
-# Dispensável se openjml.bat já estiver no PATH.
-$env:OPENJML_HOME = 'C:\Dev Stuff\openjml'
-.\scripts\verificar.ps1 -Modo Tudo
-.\scripts\verificar.ps1 -Modo Demo
+```bash
+# Dispensável se o OpenJML estiver em ~/openjml21/openjml.
+export OPENJML=~/openjml21/openjml
+chmod +x scripts/verificar.sh
+./scripts/verificar.sh tudo
+./scripts/verificar.sh demo
 ```
 
-| Modo | Execução |
-|---|---|
-| `Java` | Java 21 com `-Xlint:all -Werror`, regressões e defesas de entrada |
-| `Sintaxe` | `openjml --check -Werror` no núcleo inteiro |
-| `Estatico` | ESC nos métodos enumerados em `docs/esc-metodos.json` |
-| `EstaticoCompleto` | ESC em todos os métodos, incluindo obrigações ainda abertas |
-| `Dinamico` | Instrumentação RAC, execução com `java -ea` e teste negativo |
-| `Contraprova` | Confirma que o ESC rejeita uma implementação propositalmente incorreta |
-| `Tudo` | Java, sintaxe, seleção ESC, RAC e contraprova |
-| `Demo` | Fluxo curto de pedido, pagamento e retirada da cozinha |
+No Windows, com o OpenJML 21.0.29, use `.\scripts\verificar.ps1 -Modo Tudo` (veja a seção de versões abaixo).
 
-Os logs ficam em `build/logs`. Uma etapa positiva que falha faz o script retornar erro. A contraprova exige código de saída diferente de zero e diagnóstico de pós-condição. `EstaticoCompleto` não integra `Tudo`, pois ainda há obrigações não demonstradas. Para ampliar o limite do provador, use `-LimitePorMetodo 60`.
+| Modo (`verificar.sh`) | Execução                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `java`                | Java 21 com `-Xlint:all -Werror`, regressões e defesas de entrada                       |
+| `sintaxe`             | `openjml --check -Werror` no núcleo inteiro                                             |
+| `estatico`            | ESC nos métodos enumerados em `docs/esc-metodos.json`, menos os da variável `EXCLUIR`   |
+| `dinamico`            | Instrumentação RAC, execução com `java -ea` e teste negativo (não executado na 21.0.25) |
+| `contraprova`         | Confirma que o ESC rejeita uma implementação propositalmente incorreta                  |
+| `tudo`                | Java, sintaxe, seleção ESC, RAC e contraprova                                           |
+| `demo`                | Fluxo curto de pedido, pagamento e retirada da cozinha                                  |
 
-O script alinha o console, a captura da saída nativa e as ferramentas Java/OpenJML em UTF-8 durante a execução. As configurações anteriores do terminal são restauradas ao terminar, inclusive em caso de erro. Não é necessário alterar o perfil do PowerShell para exibir os acentos.
+Os logs ficam em `build/logs`. Uma etapa positiva que falha faz o script retornar erro. A contraprova exige código de saída diferente de zero e diagnóstico de pós-condição. A variável `EXCLUIR` tem como padrão `br.ufrn.imd.dao.FilaDaCozinha.listarPedidos`. O modo `EstaticoCompleto` (todos os métodos, com limite por método) existe apenas no `verificar.ps1`, porque a 21.0.25 não aceita `--timeout-method`.
+
+## Versões do OpenJML
+
+|                 | 21.0.25 (apresentação)               | 21.0.29 (autor das anotações) |
+| --------------- | ------------------------------------ | ----------------------------- |
+| Sistema         | Ubuntu 22.04, `verificar.sh`         | Windows, `verificar.ps1`      |
+| Provador        | `z3_4_3`                             | `z3-5.1.0`                    |
+| ESC selecionado | **65 válidos, 0 inválidos** (78,6 s) | 66 válidos, 0 inválidos       |
+| Evidências      | `docs/evidencias-21.0.25`            | `docs/evidencias-21.0.29`     |
+
+A diferença de um método é `dao.FilaDaCozinha.listarPedidos`: o ESC da 21.0.25 não o valida (ele contém o laço `for` com elemento `nullable` sobre a fila) e ele passa na 21.0.29. Ele foi retirado da seleção de forma explícita, sem alterar o contrato, e consta nas obrigações abertas de `docs/VERIFICACAO.md`. O RAC e o ESC integral só foram executados na 21.0.29.
 
 ## Resultados e alcance
 
 - **2.419 verificações de comportamento** passam no Java comum e novamente no código instrumentado por RAC. Incluem 100 cenários com semente fixa e somas independentes dos totais internos.
 - **Duas defesas Java** adicionais cobrem pedido nulo na fila e cardápio nulo no construtor. Esses argumentos violam pré-condições de não nulidade e são testados separadamente da suíte de chamadas válidas para JML.
 - A checagem JML do núcleo termina **sem avisos**.
-- A seleção ESC demonstra **66 métodos**, sem avisos, erros ou timeouts na execução registrada. Há **75 métodos/construtores declarados**, incluindo dois abstratos sem corpo. Os **sete métodos com corpo restantes** estão identificados em [docs/VERIFICACAO.md](docs/VERIFICACAO.md).
+- A seleção ESC demonstra **65 métodos** na 21.0.25 (Ubuntu 22.04), com zero inválidos (66 na 21.0.29). Há **75 métodos/construtores declarados**, incluindo dois abstratos sem corpo. Os **oito métodos com corpo restantes** (sete que o ESC integral da 21.0.29 não fechou, mais `FilaDaCozinha.listarPedidos`) estão identificados em [docs/VERIFICACAO.md](docs/VERIFICACAO.md).
 - O RAC detecta uma pré-condição intencionalmente falsa. O ESC rejeita o depósito errado em `tests/negativos/ContratoIncorreto.java`.
 
-**Não se trata de uma prova estática integral.** O RAC verifica estados alcançados pelos testes. As provas locais dependem dos contratos dos métodos chamados, inclusive daqueles que ainda têm obrigações abertas. Consulte os logs preservados em `docs/evidencias`.
+**Não se trata de uma prova estática integral.** O RAC verifica estados alcançados pelos testes. As provas locais dependem dos contratos dos métodos chamados, inclusive daqueles que ainda têm obrigações abertas. Consulte os logs preservados em `docs/evidencias-21.0.25` e `docs/evidencias-21.0.29`.
 
 ## Regras e implementação
 
@@ -53,29 +64,15 @@ O script alinha o console, a captura da saída nativa e as ferramentas Java/Open
 7. A fila é FIFO. Arrays internos são substituídos por cópias nas alterações, permitindo contratos de preservação de prefixos. Essas operações custam O(n), uma escolha didática. Os getters de listas retornam novas `ArrayList`.
 8. O modelo permite pedidos vazios e pagamento de total zero. Não foi acrescentado consumo mínimo.
 
-O padrão JML é `non_null`, salvo indicação `nullable`. Cumprir as pré-condições é obrigação do chamador. O RAC verifica essas obrigações antes do corpo, mesmo quando também existe validação defensiva em Java.
-
-## Arquivos da entrega
-
-| Item | Local |
-|---|---|
-| Núcleo Java anotado e testes | `src`, `tests` e `scripts/verificar.ps1` |
-| Planilha do professor preenchida | `entrega/Planilha_com_Quantitativos.xlsx` |
-| Slides editáveis e cópia para projeção | `entrega/Apresentacao.pptx` e `entrega/Apresentacao.pdf` |
-| Diagramas atualizados | `entrega/Diagrama_de_Classes.pdf` e `docs/diagrama.mmd` |
-| Roteiro de demonstração | `docs/ROTEIRO_APRESENTACAO.md` |
-| Estratégia e evidências | `docs/VERIFICACAO.md` e `docs/evidencias` |
-
-Os PDFs antigos e o `README.txt` da raiz descrevem a versão histórica e não entram no ZIP novo. A interface permanece sem mudanças no repositório. O pacote contém apenas o núcleo da entrega.
-
-`python scripts/quantitativos.py` recalcula os números com Python 3 e biblioteca padrão, gerando JSON e CSV por classe. Classes exclui a interface e inclui `Item` abstrata; métodos inclui construtores e métodos abstratos; `pure` reúne `pure` e `spec_pure`; laços especificados conta os 14 laços com `decreases`. JavaFX, testes e código gerado não entram nos números.
-
-`python scripts/empacotar.py` remonta o ZIP com os artefatos existentes e valida sua integridade, sem incluir `.git`, `build`, `bin` ou temporários. A compactação não envia o trabalho ao SIGAA.
-
 ## Referências
 
-- Material fornecido: *Aula 18 - JML / OpenJML*, 2026. Contratos, invariantes, pureza, histórico, laços, aliasing, aritmética e verificação modular.
+- Material fornecido: _Aula 18 - JML / OpenJML_, 2026. Contratos, invariantes, pureza, histórico, laços, aliasing, aritmética e verificação modular.
 - [Tutorial oficial do OpenJML](https://www.openjml.org/tutorial/).
 - [Métodos em especificações](https://www.openjml.org/tutorial/MethodsInSpecifications).
 - [Compilação e execução RAC](https://www.openjml.org/tutorial/RACCompilation).
 - [Model fields e represents](https://www.openjml.org/tutorial/ModelFields).
+
+## Autores
+
+GUSTAVO SOUSA BERNARDES
+ANTONIO HIGINO BISNETO LEITE MEDEIROS
